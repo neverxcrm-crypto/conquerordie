@@ -213,16 +213,18 @@
     "instagram": {
       "type": "instagram",
       "blocks": {
-        "post_FXpwGt": {
+        "post_re9hpb": {
           "type": "post",
           "settings": {
+            "imagem": "shopify://shop_images/SaveClip.App_846279439_18097817585541549_5550422542417874169_n.jpg",
             "link": "",
             "alt": ""
           }
         },
-        "post_re9hpb": {
+        "post_FXpwGt": {
           "type": "post",
           "settings": {
+            "imagem": "shopify://shop_images/SaveClip.App_856301694_18098476409541549_1585882531075047776_n.jpg",
             "link": "",
             "alt": ""
           }
@@ -230,6 +232,7 @@
         "post_nwgCU7": {
           "type": "post",
           "settings": {
+            "imagem": "shopify://shop_images/SaveClip.App_858088216_18098641706541549_4333021364575912422_n.jpg",
             "link": "",
             "alt": ""
           }
@@ -237,6 +240,7 @@
         "post_r8qXiN": {
           "type": "post",
           "settings": {
+            "imagem": "shopify://shop_images/SaveClip.App_858088216_18098641706541549_4333021364575912422_n.jpg",
             "link": "",
             "alt": ""
           }
@@ -250,8 +254,8 @@
         }
       },
       "block_order": [
-        "post_FXpwGt",
         "post_re9hpb",
+        "post_FXpwGt",
         "post_nwgCU7",
         "post_r8qXiN",
         "post_xQPCw4"
