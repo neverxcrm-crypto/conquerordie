@@ -230,7 +230,14 @@
                 <div class="cart-item-drawer__body">
                   <div class="cart-item-drawer__top">
                     <a href="{{ item.url }}" class="cart-item-drawer__name">{{ item.product.title | escape }}</a>
-                    <span class="cart-item-drawer__price">{{ item.final_line_price | money }}</span>
+                    {%- assign item_compare = item.variant.compare_at_price | times: item.quantity -%}
+                    {%- if item_compare < item.original_line_price -%}{%- assign item_compare = item.original_line_price -%}{%- endif -%}
+                    <span class="cart-item-drawer__price">
+                      {%- if item_compare > item.final_line_price -%}
+                        <s class="cart-item-drawer__compare">{{ item_compare | money }}</s>
+                      {%- endif -%}
+                      <span>{{ item.final_line_price | money }}</span>
+                    </span>
                   </div>
 
                   {%- unless item.product.has_only_default_variant -%}
@@ -314,6 +321,26 @@
             </ul>
           {%- endif -%}
 
+          {%- liquid
+            assign cart_savings = 0
+            for item in cart.items
+              assign line_compare = item.variant.compare_at_price | times: item.quantity
+              if line_compare < item.original_line_price
+                assign line_compare = item.original_line_price
+              endif
+              assign line_saving = line_compare | minus: item.final_line_price
+              if line_saving > 0
+                assign cart_savings = cart_savings | plus: line_saving
+              endif
+            endfor
+          -%}
+          {%- if cart_savings > 0 -%}
+            <div class="cart-drawer__savings">
+              <span>Você está economizando</span>
+              <span class="cart-drawer__savings-value">{{ cart_savings | money }}</span>
+            </div>
+          {%- endif -%}
+
           <div class="cart-drawer__totals">
             <span class="cart-drawer__totals-label">{{ 'sections.cart.subtotal' | t }}</span>
             <span class="cart-drawer__totals-value">{{ cart.total_price | money }}</span>
@@ -322,10 +349,14 @@
 
           <form action="{{ routes.cart_url }}" method="post" novalidate>
             <button type="submit" name="checkout" class="button cart-drawer__checkout">
+              <svg class="cart-drawer__lock" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
               {{ 'sections.cart.checkout' | t }}
               {% render 'icon', name: 'arrow-right' %}
             </button>
           </form>
+          <button type="button" class="cart-drawer__continue" data-cart-close>
+            {{ 'general.continue_shopping' | t }}
+          </button>
 
           {%- if shop.enabled_payment_types.size > 0 -%}
             <div class="cart-drawer__payment">
@@ -851,6 +882,109 @@
        decora), mas sem o passo de escala: vira so a troca de cor. */
     .quantity-drawer__button:active { transform: none; }
   }
+
+  /* ==========================================================
+     ACABAMENTO DE CONVERSÃO
+     ========================================================== */
+  .cart-drawer__panel { width: min(100%, 480px); }
+  .cart-drawer__title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: var(--f3, 1.1rem);
+    font-weight: var(--font-weight-bold, 700);
+  }
+
+  .cart-drawer__progress { background-color: var(--color-surface); }
+  .cart-drawer__progress-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--f1, 0.875rem);
+    color: var(--color-text-primary);
+  }
+  .cart-drawer__progress-label strong,
+  .cart-drawer__progress-label .money { color: var(--color-accent-readable); font-weight: var(--font-weight-bold, 700); }
+  .cart-drawer__progress-track { height: 6px; border-radius: 3px; }
+
+  .cart-item-drawer { grid-template-columns: 92px 1fr; gap: 16px; }
+  .cart-item-drawer__media { border-radius: 6px; }
+  .cart-item-drawer__name { font-weight: var(--font-weight-semibold, 600); }
+  .cart-item-drawer__price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .cart-item-drawer__compare {
+    font-size: var(--f0, 0.75rem);
+    font-weight: var(--font-weight-regular, 400);
+    color: var(--color-text-muted);
+  }
+  .quantity-drawer { border-radius: 6px; border-color: var(--color-border-strong); }
+  .quantity-drawer__button { width: 36px; height: 36px; }
+
+  .cart-bump { border-radius: 8px; margin: 16px var(--space-block, 28px); border: 1px solid var(--color-border); padding: 16px; }
+
+  .cart-drawer__savings {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    color: var(--color-accent-readable);
+    font-family: var(--font-ui-family);
+    font-size: var(--f1, 0.875rem);
+    font-weight: var(--font-weight-medium, 500);
+  }
+  .cart-drawer__savings-value { font-weight: var(--font-weight-bold, 700); font-variant-numeric: tabular-nums; }
+
+  .cart-drawer__totals-label { font-size: var(--f1, 0.875rem); color: var(--color-text-primary); font-weight: var(--font-weight-semibold, 600); }
+  .cart-drawer__totals-value { font-size: var(--f5, 1.5rem); font-weight: var(--font-weight-bold, 700); }
+
+  .cart-drawer__checkout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    border-radius: 6px;
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--cod-black, #000000);
+    font-weight: var(--font-weight-bold, 700);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background-color var(--dur-normal) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .cart-drawer__checkout:hover { background-color: var(--color-accent-readable); border-color: var(--color-accent-readable); color: var(--cod-black, #000000); }
+  .cart-drawer__checkout:active { transform: scale(0.985); }
+  .cart-drawer__checkout svg { width: 16px; height: 16px; flex: none; }
+
+  .cart-drawer__continue {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 6px;
+    background: none;
+    border: none;
+    font-family: var(--font-ui-family);
+    font-size: var(--f1, 0.875rem);
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .cart-drawer__continue:hover { color: var(--color-text-primary); }
+
+  .cart-drawer__payment { justify-content: center; margin-top: 10px; }
+  .cart-drawer__payment-label { width: 100%; text-align: center; }
+  .cart-drawer__payment-icons { justify-content: center; }
+  .cart-drawer__trust { justify-content: center; }
+  .cart-drawer__empty-cta { border-radius: 6px; }
+  .cart-drawer__suggestion-image { border-radius: 6px; }
 </style>
 
 {% schema %}

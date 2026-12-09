@@ -81,8 +81,8 @@
             cta: section.settings.card_cta,
             show_count: section.settings.show_count,
             count_label: section.settings.count_label,
-            sizes: '(min-width: 1001px) 40vw, (min-width: 601px) 50vw, 80vw',
-            parallax: true
+            sizes: '(min-width: 1001px) 25vw, (min-width: 601px) 45vw, 75vw',
+            parallax: false
           -%}
         </li>
       {%- endfor -%}
@@ -100,8 +100,8 @@
 <style>
   #shopify-section-{{ section.id }} .collection-list {
     --cl-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --cl-gap: clamp(8px, 0.9vw, 14px);
-    --cl-radius: 4px;
+    --cl-gap: clamp(10px, 1.2vw, 18px);
+    --cl-radius: 10px;
     padding-top: var(--space-section, 60px);
     padding-bottom: var(--space-section, 60px);
     background-color: var(--color-background, #000000);
@@ -110,13 +110,14 @@
 
   /* ---------- Intro ---------- */
   #shopify-section-{{ section.id }} .collection-list__intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: end;
-    gap: clamp(20px, 4vw, 64px);
-    margin-bottom: clamp(28px, 4vw, 56px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md, 24px) clamp(24px, 4vw, 64px);
+    margin-bottom: clamp(24px, 3vw, 40px);
   }
-  #shopify-section-{{ section.id }} .collection-list__intro .eyebrow { margin-bottom: 18px; }
+  #shopify-section-{{ section.id }} .collection-list__intro .eyebrow { margin-bottom: 12px; }
   #shopify-section-{{ section.id }} .collection-list__heading {
     font-family: var(--font-display-family, inherit);
     font-size: var(--f8, 2.5rem);
@@ -127,169 +128,142 @@
     margin: 0;
     text-wrap: balance;
   }
-  #shopify-section-{{ section.id }} .collection-list__line {
-    display: block;
-    overflow: hidden;
-    padding-block: 0.06em 0.1em;
-    margin-block: -0.06em -0.1em;
-  }
+  #shopify-section-{{ section.id }} .collection-list__line { display: block; overflow: hidden; padding-block: 0.06em 0.1em; margin-block: -0.06em -0.1em; }
   #shopify-section-{{ section.id }} .collection-list__line-inner { display: block; }
   #shopify-section-{{ section.id }} .collection-list__intro-aside {
-    justify-self: end;
-    max-width: 24rem;
-    display: grid;
-    gap: var(--space-sm);
-    justify-items: start;
-    padding-bottom: 6px;
+    max-width: 26rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm, 14px);
   }
   #shopify-section-{{ section.id }} .collection-list__text {
     font-size: var(--f2, 0.95rem);
+    line-height: 1.5;
     color: var(--color-text-secondary, rgba(255, 255, 255, 0.7));
     margin: 0;
+    text-wrap: pretty;
   }
   #shopify-section-{{ section.id }} .collection-list__cta { color: var(--color-text-primary, #ffffff); }
 
-  /* ---------- Trilho ---------- */
+  /* ---------- Grade ---------- */
   #shopify-section-{{ section.id }} .collection-list__rail {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(min(var(--cl-count, 4), 4), minmax(0, 1fr));
     gap: var(--cl-gap);
     list-style: none;
     margin: 0;
     padding: 0;
-    outline: none;
   }
-  #shopify-section-{{ section.id }} .collection-list__item {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-  }
+  #shopify-section-{{ section.id }} .collection-list__item { position: relative; min-width: 0; }
 
-  /* ---------- Correção e Garantia de Exibição das Imagens ---------- */
+  /* ---------- Card ---------- */
   #shopify-section-{{ section.id }} .collection-panel {
     position: relative;
-    width: 100%;
-    height: 100%;
-    background-color: #141416;
-    overflow: hidden;
+    display: block;
+    aspect-ratio: 4 / 5;
+    height: auto;
     border-radius: var(--cl-radius);
+    overflow: hidden;
+    background-color: var(--cod-graphite, #141416);
+    box-shadow: none;
+    outline: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+    outline-offset: -1px;
   }
-
-  #shopify-section-{{ section.id }} .collection-panel__frame {
-    position: absolute;
-    inset: 0;
+  #shopify-section-{{ section.id }} .collection-panel__media,
+  #shopify-section-{{ section.id }} .collection-panel__frame { position: absolute; inset: 0; }
+  #shopify-section-{{ section.id }} .collection-panel__image {
     width: 100%;
     height: 100%;
-    z-index: 0;
+    object-fit: cover;
+    object-position: center 30%;
+    transform: scale(1.001);
+    transition: transform 900ms var(--cl-ease);
   }
+  #shopify-section-{{ section.id }} .collection-panel__media::after {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 35%, rgba(0, 0, 0, 0) 60%);
+  }
+  #shopify-section-{{ section.id }} .collection-panel__shade { display: none; }
+  #shopify-section-{{ section.id }} .collection-panel__band { display: none; }
 
-  #shopify-section-{{ section.id }} .collection-panel__image,
-  #shopify-section-{{ section.id }} .collection-panel img,
-  #shopify-section-{{ section.id }} .collection-panel svg {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
+  #shopify-section-{{ section.id }} .collection-panel__info {
+    left: 0;
+    right: 0;
+    bottom: 0;
     opacity: 1 !important;
-    visibility: visible !important;
+    transform: none !important;
+    padding: clamp(16px, 1.8vw, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  /* Havia aqui um `filter: brightness(0.95) contrast(1.05)` fixo em
-     TODA foto de painel. Um filtro permanente obriga o navegador a
-     manter cada imagem numa camada propria e a refiltra-la — em ate
-     6 paineis, o tempo todo — para uma correcao de 5% que ninguem
-     percebe por baixo do veu escuro que ja cobre a foto. */
+  #shopify-section-{{ section.id }} .collection-panel__title {
+    font-size: var(--f6, 1.6rem);
+    margin: 0;
+  }
+  #shopify-section-{{ section.id }} .collection-panel__text { display: none; }
+  #shopify-section-{{ section.id }} .collection-panel__meta {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #shopify-section-{{ section.id }} .collection-panel__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 6px;
+    background-color: var(--color-text-primary, #ffffff);
+    color: var(--color-background, #000000);
+    font-weight: var(--font-weight-bold, 700);
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+  #shopify-section-{{ section.id }} .collection-panel__cta svg { transition: transform 400ms var(--cl-ease); }
 
-  /* Garante que o sombreamento do painel seja um gradiente suave em vez de preto sólido */
-  #shopify-section-{{ section.id }} .collection-panel__shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.75) 0%,
-      rgba(0, 0, 0, 0.25) 50%,
-      rgba(0, 0, 0, 0) 100%
-    ) !important;
-    opacity: 0.65 !important;
-    pointer-events: none;
-    z-index: 1;
+  @media (hover: hover) {
+    #shopify-section-{{ section.id }} .collection-panel:hover .collection-panel__image { transform: scale(1.05); }
+    #shopify-section-{{ section.id }} .collection-panel:hover .collection-panel__cta {
+      background-color: var(--color-accent, #C9A24D);
+      color: var(--cod-black, #000000);
+    }
+    #shopify-section-{{ section.id }} .collection-panel:hover .collection-panel__cta svg { transform: translateX(3px); }
+  }
+  #shopify-section-{{ section.id }} .collection-panel:focus-visible {
+    outline: 2px solid var(--color-accent, #C9A24D);
+    outline-offset: 2px;
   }
 
-  #shopify-section-{{ section.id }} .collection-list__item:hover .collection-panel__shade {
-    opacity: 0.35 !important;
-  }
-
-  /* Fallback visual caso nenhuma coleção/imagem esteja selecionada */
   #shopify-section-{{ section.id }} .collection-panel:not(:has(img)):not(:has(svg)) .collection-panel__frame {
-    background: linear-gradient(135deg, #2a2a32 0%, #101014 100%);
+    background: var(--cod-graphite, #141416);
   }
 
-  /* ---------- Progresso (trilho mobile) ---------- */
+  /* ---------- Progresso (só no trilho mobile) ---------- */
   #shopify-section-{{ section.id }} .collection-list__progress { display: none; }
 
-  /* ==========================================================
-     DESKTOP — acordeão horizontal
-     ========================================================== */
-  @media screen and (min-width: 1001px) {
-    #shopify-section-{{ section.id }} .collection-list__rail {
-      height: min(clamp(420px, 44vw, var(--cl-height, 600px)), calc(100vh - var(--header-height, 80px) - 48px));
-      min-height: 400px;
-    }
-    #shopify-section-{{ section.id }} .collection-list__item {
-      transition: flex-grow 800ms var(--cl-ease);
-    }
-  }
-
-  @media screen and (min-width: 1001px) and (hover: hover) {
-    #shopify-section-{{ section.id }} .collection-list__item:hover,
-    #shopify-section-{{ section.id }} .collection-list__item:focus-within {
-      flex-grow: 1.9;
-    }
-    #shopify-section-{{ section.id }} .collection-list__item:hover .collection-panel__info,
-    #shopify-section-{{ section.id }} .collection-list__item:focus-within .collection-panel__info {
-      transition-delay: 180ms;
-    }
-    #shopify-section-{{ section.id }} .collection-list__rail:hover .collection-list__item:not(:hover) .collection-panel__shade {
-      opacity: 0.75 !important;
-    }
-  }
-
-  /* ==========================================================
-     TABLET / MOBILE — trilho com scroll-snap
-     ========================================================== */
   @media screen and (max-width: 1000px) {
-    #shopify-section-{{ section.id }} .collection-list__intro {
-      grid-template-columns: 1fr;
-      align-items: start;
-    }
-    #shopify-section-{{ section.id }} .collection-list__intro-aside { justify-self: start; }
-
     #shopify-section-{{ section.id }} .collection-list__rail {
+      display: flex;
       overflow-x: auto;
-      touch-action: pan-x;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       scroll-padding-inline: var(--page-gutter, 16px);
       margin-inline: calc(var(--page-gutter, 16px) * -1);
       padding-inline: var(--page-gutter, 16px);
-      padding-bottom: 28px;
-      margin-bottom: -28px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
     #shopify-section-{{ section.id }} .collection-list__rail::-webkit-scrollbar { display: none; }
     #shopify-section-{{ section.id }} .collection-list__item {
-      flex: 0 0 clamp(270px, 44vw, 390px);
+      flex: 0 0 clamp(240px, 42vw, 360px);
       scroll-snap-align: start;
     }
-    #shopify-section-{{ section.id }} .collection-panel {
-      height: auto;
-      aspect-ratio: 3 / 4;
-      transform-origin: center 60%;
-    }
+    #shopify-section-{{ section.id }} .collection-panel__title { font-size: var(--f5, 1.35rem); }
     #shopify-section-{{ section.id }} .collection-list__progress {
       display: flex;
       align-items: center;
-      gap: var(--space-sm);
-      margin-top: 24px;
+      gap: var(--space-sm, 14px);
+      margin-top: 20px;
     }
     #shopify-section-{{ section.id }} .collection-list__counter {
       font-family: var(--font-ui-family, inherit);
@@ -304,7 +278,8 @@
     #shopify-section-{{ section.id }} .collection-list__bar {
       position: relative;
       flex: 1;
-      height: 1px;
+      height: 2px;
+      border-radius: 2px;
       background-color: var(--color-border-strong, rgba(255, 255, 255, 0.2));
       overflow: hidden;
     }
@@ -319,19 +294,14 @@
   }
 
   @media screen and (max-width: 600px) {
-    #shopify-section-{{ section.id }} .collection-list__item { flex-basis: 78vw; }
+    #shopify-section-{{ section.id }} .collection-list__item { flex-basis: 74vw; }
   }
 
-  /* Entrada — Revelação sem bloquear o layout */
-  .js #shopify-section-{{ section.id }} .collection-list__item[data-reveal] {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 round var(--cl-radius)) !important;
-  }
+  .js #shopify-section-{{ section.id }} .collection-list__item[data-reveal] { opacity: 1; transform: none; clip-path: none !important; }
 
   @media (prefers-reduced-motion: reduce) {
-    #shopify-section-{{ section.id }} .collection-list__item { transition-duration: 0.01ms !important; }
-    .js #shopify-section-{{ section.id }} .collection-list__item[data-reveal] { clip-path: none !important; }
+    #shopify-section-{{ section.id }} .collection-panel__image,
+    #shopify-section-{{ section.id }} .collection-panel__cta svg { transition: none; }
   }
 </style>
 

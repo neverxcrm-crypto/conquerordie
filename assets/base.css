@@ -91,17 +91,18 @@ summary:focus-visible,
    zero espaco para percorrer. Era por isso que ela rolava embora.
 
    Como a header sai do fluxo, o <main> reserva o espaco dela. */
+/* Seletor duplo de propósito: `.shopify-section { position: relative }`
+   no fim deste arquivo tem a mesma especificidade e vinha depois,
+   anulando o fixed — era isso que fazia a header rolar junto com a
+   página. Sem transform aqui: transform num ancestral prende qualquer
+   filho fixed a ele. */
+.shopify-section.section-header,
 .section-header {
   position: fixed;
-  top: 0;
+  top: var(--aviso-altura, 0px);
   left: 0;
   right: 0;
   z-index: 500;
-  /* Deslocada para baixo da barra de avisos enquanto ela estiver na
-     tela. translate em vez de top: transform não recalcula layout e
-     é a mesma propriedade que a barra usa para sair — as duas se
-     movem no mesmo frame, como uma peça só. */
-  transform: translate3d(0, var(--aviso-altura, 0px), 0);
 }
 
 /* ==========================================================
