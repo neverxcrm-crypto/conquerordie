@@ -153,6 +153,8 @@
      2. SEMÂNTICAS — esquema DARK (padrão do shell da marca)
      ========================================================== */
 
+  :root { font-size: 94%; }
+
   :root,
   .scheme-dark {
     --color-background:          var(--cod-black-deep);
@@ -420,8 +422,8 @@
        Centralizados aqui para a home inteira respirar no mesmo
        compasso, sem cada seção inventar o próprio espaçamento.
        ========================================================== */
-    --space-section: clamp(56px, 7vw, 120px);
-    --space-block: clamp(24px, 3vw, 48px);
+    --space-section: clamp(48px, 5.95vw, 102px);
+    --space-block: clamp(20px, 2.55vw, 43px);
 
     /* Gutter — UMA curva contínua de 320px até ultrawide.
        Antes eram três valores brigando: o clamp daqui, um
@@ -439,17 +441,17 @@
        o respiro lateral acompanha a vitrine em vez de ficar tímido. */
     --page-gutter: clamp(16px, 3.5vw, {% if settings.page_full_width %}80px{% else %}48px{% endif %});
 
-    /* Escala de espaçamento — passo de 4px, os mesmos degraus em
-       todo o tema. Existe para uma section nova não inventar
-       "18px aqui, 22px ali": pega o degrau mais próximo. */
+    /* Escala de espaçamento — degraus do ritmo de 4px, reduzidos
+       uniformemente em 10% para deixar o tema mais compacto sem
+       perder consistência entre sections. */
     --space-3xs: 4px;
-    --space-2xs: 8px;
-    --space-xs: 12px;
-    --space-sm: 16px;
-    --space-md: 24px;
-    --space-lg: 32px;
-    --space-xl: 48px;
-    --space-2xl: 64px;
+    --space-2xs: 7px;
+    --space-xs: 11px;
+    --space-sm: 14px;
+    --space-md: 22px;
+    --space-lg: 29px;
+    --space-xl: 43px;
+    --space-2xl: 58px;
 
     /* ==========================================================
        RAIO — escala curta e intencional
@@ -581,7 +583,7 @@
     {%- else %}
     --page-width: {{ settings.page_width }}px;
     {%- endif %}
-    --spacing-sections: {{ settings.spacing_sections }}px;
+    --spacing-sections: {{ settings.spacing_sections | times: 0.85 }}px;
     --buttons-radius: {{ settings.buttons_radius }}px;
     --inputs-radius: {{ settings.inputs_radius }}px;
     --media-radius: {{ settings.media_radius }}px;
