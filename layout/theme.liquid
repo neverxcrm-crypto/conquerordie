@@ -154,11 +154,8 @@
     <script src="{{ 'carrinho.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'revelar.js' | asset_url }}" defer="defer"></script>
     {%- comment -%}
-      Scroll suave: GSAP + ScrollTrigger + ScrollSmoother (vendorizados
-      em assets/, sem CDN externo). NAO sao mais carregados aqui: o
-      snippet abaixo decide em tempo de execucao. Desktop com mouse
-      recebe tudo; celular e tablet recebem so o movimento.js e ficam
-      com a rolagem nativa. Ver snippets/carregar-movimento.liquid.
+      Rolagem nativa (sem GSAP). O snippet carrega so o movimento.js
+      (ancoras com offset + parallax leve) e expoe window.CODReady.
     {%- endcomment -%}
     {% render 'carregar-movimento' %}
 
@@ -180,20 +177,10 @@
     {%- endcomment -%}
     {% section 'activity-popup' %}
 
-    {%- comment -%}
-      ScrollSmoother: o conteúdo que ROLA fica dentro de
-      #smooth-wrapper > #smooth-content. Tudo que é position: fixed
-      (alertas, header, cart drawer) precisa ficar FORA, acima.
-      Ver assets/movimento.js.
-    {%- endcomment -%}
-    <div id="smooth-wrapper">
-      <div id="smooth-content">
-        <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-          {{ content_for_layout }}
-        </main>
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
 
-        {% sections 'footer-group' %}
-      </div>
-    </div>
+    {% sections 'footer-group' %}
   </body>
 </html>

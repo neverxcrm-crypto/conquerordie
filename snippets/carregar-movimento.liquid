@@ -115,14 +115,8 @@
 
     root.classList.add(completo ? 'motion-full' : 'motion-lite');
 
-    var fila = completo
-      ? [
-          {{ 'gsap.min.js' | asset_url | json }},
-          {{ 'ScrollTrigger.min.js' | asset_url | json }},
-          {{ 'ScrollSmoother.min.js' | asset_url | json }},
-          {{ 'movimento.js' | asset_url | json }}
-        ]
-      : [{{ 'movimento.js' | asset_url | json }}];
+    // Sem GSAP: rolagem nativa em todos os aparelhos.
+    var fila = [{{ 'movimento.js' | asset_url | json }}];
 
     /* ---------------------------------------------------------
        CODReady: DOM pronto + scripts resolvidos.

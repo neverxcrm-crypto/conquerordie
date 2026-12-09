@@ -102,7 +102,6 @@ summary:focus-visible,
      é a mesma propriedade que a barra usa para sair — as duas se
      movem no mesmo frame, como uma peça só. */
   transform: translate3d(0, var(--aviso-altura, 0px), 0);
-  transition: transform var(--dur-emphasis) var(--ease-out);
 }
 
 /* ==========================================================
@@ -152,9 +151,7 @@ summary:focus-visible,
   z-index: 499;
   transition: transform var(--dur-emphasis) var(--ease-out);
 }
-html.rolou [class*='section-aviso'].aviso-fixa { transform: translate3d(0, -100%, 0); }
-html.rolou [class*='section-aviso']:has(+ .section-header) { transform: translate3d(0, -100%, 0); }
-html.rolou .section-header { transform: none; }
+/* A pilha (barra + header) fica FIXA: nada sobe nem desce ao rolar. */
 
 /* SÓ a barra que está colada na header entra na pilha.
    Duas condições, uma para cada cenário:
@@ -901,7 +898,7 @@ textarea.field__input[disabled] {
    O layout em volta (acordeão, trilho, grade) é de cada section. */
 .collection-panel {
   --cp-band: clamp(52px, 4.4vw, 68px);
-  --cp-radius: 14px;
+  --cp-radius: 4px;
   --cp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   display: block;
@@ -1149,7 +1146,7 @@ textarea.field__input[disabled] {
   background-color: rgba(0, 0, 0, 0.62);
 }
 @media screen and (max-width: 600px) {
-  .collection-panel { --cp-band: 48px; --cp-radius: 12px; }
+  .collection-panel { --cp-band: 48px; --cp-radius: 4px; }
   .collection-panel__band { padding: 16px 0; }
   .collection-panel__arrow { width: 28px; height: 28px; }
 }
