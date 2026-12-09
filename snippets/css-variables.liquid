@@ -435,7 +435,9 @@
        1000px ela devolve exatamente os mesmos 40→48px de antes.
        Quem muda é o meio da tabela — o tablet saía com 18px de
        respiro, o mesmo de um celular, e agora acompanha a largura. */
-    --page-gutter: clamp(16px, 4vw, 48px);
+    /* Com largura total o teto sobe para 80px: numa tela de 1920px
+       o respiro lateral acompanha a vitrine em vez de ficar tímido. */
+    --page-gutter: clamp(16px, 3.5vw, {% if settings.page_full_width %}80px{% else %}48px{% endif %});
 
     /* Escala de espaçamento — passo de 4px, os mesmos degraus em
        todo o tema. Existe para uma section nova não inventar
@@ -574,7 +576,11 @@
     --header-total: calc(var(--header-height) + var(--sat, 0px));
 
     /* Layout */
+    {%- if settings.page_full_width %}
+    --page-width: 100%;
+    {%- else %}
     --page-width: {{ settings.page_width }}px;
+    {%- endif %}
     --spacing-sections: {{ settings.spacing_sections }}px;
     --buttons-radius: {{ settings.buttons_radius }}px;
     --inputs-radius: {{ settings.inputs_radius }}px;

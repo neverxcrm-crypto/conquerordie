@@ -1867,3 +1867,57 @@ body {
     transition: none;
   }
 }
+
+/* ==========================================================
+   VITRINE — alinhamento da grade de produtos
+   ==========================================================
+   Cada célula da grade estica até a altura da fileira e o card vira
+   uma coluna flex: título com altura fixa de duas linhas e preço
+   empurrado para a mesma linha de base em todos os cards. Antes, um
+   título de uma linha ao lado de outro de duas deixava os preços da
+   fileira em alturas diferentes. */
+.product-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.product-grid > li > .card-product {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.card-product__link--info {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.card-product__info {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.card-product__title {
+  min-height: calc(var(--leading-ui, 1.4) * 2em);
+}
+
+.card-product__info .price--card {
+  margin-top: auto;
+}
+
+/* Largura total em telas grandes: a grade ganha respiro proporcional
+   e a mídia não fica com cara de miniatura. */
+@media screen and (min-width: 1600px) {
+  .product-grid {
+    gap: clamp(28px, 2vw, 40px) clamp(24px, 1.8vw, 36px);
+  }
+}
+
+/* Texto corrido continua com medida de leitura mesmo com o
+   container ocupando a tela toda. */
+.page-width .rte > p,
+.page-width .rte > ul,
+.page-width .rte > ol {
+  max-width: var(--measure-body, 68ch);
+}

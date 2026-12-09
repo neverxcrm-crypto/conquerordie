@@ -88,7 +88,8 @@
   cada card da coleção.
 {%- endcomment -%}
 {%- capture card_sizes -%}
-(min-width: {{ largura_pagina }}px) {{ coluna_px }}px, (min-width: 1001px) {{ coluna_vw }}vw, (min-width: 701px) 33vw, 50vw
+{%- unless settings.page_full_width -%}(min-width: {{ largura_pagina }}px) {{ coluna_px }}px, {% endunless -%}
+(min-width: 1001px) {{ coluna_vw }}vw, (min-width: 701px) 33vw, 50vw
 {%- endcapture -%}
 <div class="card-product{% unless card_product.available %} card-product--sold-out{% endunless %}">
   <div class="card-product__media-wrap">
