@@ -101,7 +101,7 @@
   #shopify-section-{{ section.id }} .collection-list {
     --cl-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --cl-gap: clamp(8px, 0.9vw, 14px);
-    --cl-radius: 16px;
+    --cl-radius: 4px;
     padding-top: var(--space-section, 60px);
     padding-bottom: var(--space-section, 60px);
     background-color: var(--color-background, #000000);
@@ -252,18 +252,6 @@
     }
   }
 
-  /* Mode animado GSAP */
-  #shopify-section-{{ section.id }} .collection-list__rail.is-enhanced .collection-list__item {
-    transition: clip-path 1100ms var(--cl-ease) !important;
-  }
-  #shopify-section-{{ section.id }} .collection-list__rail.is-depth .collection-panel__shade,
-  #shopify-section-{{ section.id }} .collection-list__rail.is-enhanced .collection-panel__image,
-  #shopify-section-{{ section.id }} .collection-list__rail.is-enhanced .collection-panel__shade,
-  #shopify-section-{{ section.id }} .collection-list__rail.is-enhanced .collection-panel__info {
-    transition: none !important;
-  }
-  #shopify-section-{{ section.id }} .collection-list__rail.is-enhanced .collection-panel { cursor: pointer; }
-
   /* ==========================================================
      TABLET / MOBILE — trilho com scroll-snap
      ========================================================== */
@@ -400,159 +388,6 @@
       document.addEventListener('shopify:section:load', remedirTrilho);
       remedirTrilho();
 
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var gsap = window.gsap;
-      if (reduced || !gsap) return;
-
-      var panels = items.map(function (item) {
-        var panel = item.querySelector('.collection-panel');
-        if (!panel) return null;
-        return {
-          item: item,
-          panel: panel,
-          img: panel.querySelector('.collection-panel__image, img'),
-          shade: panel.querySelector('.collection-panel__shade'),
-          info: panel.querySelector('.collection-panel__info'),
-          title: panel.querySelector('.collection-panel__title-inner, .collection-panel__title'),
-          text: panel.querySelector('.collection-panel__text'),
-          meta: panel.querySelector('.collection-panel__meta'),
-          arrow: panel.querySelector('.collection-panel__arrow svg')
-        };
-      }).filter(Boolean);
-
-      var mm = gsap.matchMedia();
-
-      /* DESKTOP — Acordeão com inércia */
-      mm.add('(min-width: 1001px) and (hover: hover)', function () {
-        var ac = typeof window.AbortController === 'function' ? new AbortController() : null;
-        var on = function (el, type, fn) {
-          if (!el) return;
-          el.addEventListener(type, fn, ac ? { signal: ac.signal } : false);
-        };
-        var active = null;
-        var timer = null;
-
-        rail.classList.add('is-enhanced');
-
-        panels.forEach(function (p) {
-          gsap.set(p.item, { flexGrow: 1 });
-          if (p.shade) gsap.set(p.shade, { opacity: 0.65 });
-          if (p.img) gsap.set(p.img, { scale: 1, xPercent: 0, yPercent: 0 });
-          if (p.info) gsap.set(p.info, { autoAlpha: 1, y: 0 });
-
-          if (p.title) gsap.set(p.title, { yPercent: 0 });
-          if (p.text || p.meta) gsap.set([p.text, p.meta].filter(Boolean), { autoAlpha: 1, y: 0 });
-
-          if (p.img) p.imgX = gsap.quickTo(p.img, 'xPercent', { duration: 1.4, ease: 'power3.out' });
-          if (p.img) p.imgY = gsap.quickTo(p.img, 'yPercent', { duration: 1.4, ease: 'power3.out' });
-        });
-
-        function invalidarRects() {
-          panels.forEach(function (q) { q.rect = null; });
-        }
-
-        on(window, 'scroll', invalidarRects);
-        on(window, 'resize', invalidarRects);
-
-        function setActive(index) {
-          if (active === index) return;
-          active = index;
-          var idle = index === null;
-
-          panels.forEach(function (p, i) {
-            var isOn = i === index;
-            gsap.to(p.item, {
-              flexGrow: idle ? 1 : (isOn ? 2.15 : 0.8),
-              duration: 1.15,
-              ease: 'expo.out',
-              overwrite: 'auto'
-            });
-            if (p.shade) {
-              gsap.to(p.shade, {
-                opacity: idle ? 0.65 : (isOn ? 0.35 : 0.85),
-                duration: 0.9,
-                ease: 'power2.out',
-                overwrite: 'auto'
-              });
-            }
-            if (p.img) {
-              gsap.to(p.img, {
-                scale: isOn ? 1.08 : 1,
-                duration: isOn ? 1.8 : 1.2,
-                ease: 'power3.out',
-                overwrite: 'auto'
-              });
-            }
-          });
-        }
-
-        panels.forEach(function (p, i) {
-          on(p.item, 'mouseenter', function () {
-            window.clearTimeout(timer);
-            timer = window.setTimeout(function () { setActive(i); }, active === null ? 40 : 80);
-          });
-          on(p.item, 'focusin', function () { window.clearTimeout(timer); setActive(i); });
-        });
-
-        on(rail, 'mouseleave', function () {
-          window.clearTimeout(timer);
-          timer = window.setTimeout(function () { setActive(null); }, 140);
-        });
-
-        return function () {
-          window.clearTimeout(timer);
-          if (ac) ac.abort();
-          rail.classList.remove('is-enhanced');
-        };
-      });
-
-      /* TABLET / MOBILE — Profundidade no trilho */
-      mm.add('(max-width: 1000px)', function () {
-        var ac = typeof window.AbortController === 'function' ? new AbortController() : null;
-        var tick = false;
-        rail.classList.add('is-depth');
-
-        /* LER TUDO, DEPOIS ESCREVER TUDO.
-
-           Antes cada volta do laço media um painel (getBoundingClientRect)
-           e logo em seguida escrevia nele (gsap.set). Medir depois de
-           escrever obriga o navegador a refazer o layout na hora, ali
-           mesmo — então um trilho de 6 painéis provocava 6 layouts
-           forçados por quadro, durante o gesto do dedo.
-
-           O padding do trilho também era lido com getComputedStyle a
-           cada quadro; ele não muda durante uma rolagem, então passa a
-           ser medido uma vez e remedido só no resize. */
-        var padEsq = 0;
-        function medirPadding() {
-          padEsq = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
-        }
-        medirPadding();
-
-        function paint() {
-          tick = false;
-          var anchor = rail.getBoundingClientRect().left + padEsq;
-          var medidas = panels.map(function (p) {
-            var box = p.item.getBoundingClientRect();
-            return Math.min(1, Math.abs(box.left - anchor) / Math.max(box.width, 1));
-          });
-          panels.forEach(function (p, i) {
-            var d = medidas[i];
-            gsap.set(p.panel, { scale: 1 - d * 0.05 });
-            if (p.shade) gsap.set(p.shade, { opacity: 0.5 + d * 0.3 });
-          });
-        }
-
-        var onRailScroll = function () {
-          if (!tick) { tick = true; raf(paint); }
-        };
-        rail.addEventListener('scroll', onRailScroll, ac ? { passive: true, signal: ac.signal } : false);
-        window.addEventListener('resize', medirPadding, ac ? { signal: ac.signal } : false);
-
-        paint();
-
-        return function () { if (ac) ac.abort(); rail.classList.remove('is-depth'); };
-      });
     }
 
     if (typeof window.CODReady === 'function') {
