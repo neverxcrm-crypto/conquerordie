@@ -110,7 +110,6 @@
         </summary>
         <div class="header__search-panel">
           <form action="{{ routes.search_url }}" method="get" role="search" class="header__search-form">
-            <span class="header__search-icon" aria-hidden="true">{% render 'icon', name: 'search' %}</span>
             <input
               type="search"
               name="q"
@@ -120,9 +119,6 @@
               class="field__input header__search-input"
               autocomplete="off"
             >
-            <button type="submit" class="header__search-submit" aria-label="{{ 'general.search.submit' | t }}">
-              {% render 'icon', name: 'arrow-right' %}
-            </button>
           </form>
         </div>
       </details>
@@ -370,7 +366,7 @@
     position: absolute;
     top: 50%;
     right: 0;
-    width: min(320px, calc(100vw - 32px));
+    width: min(280px, calc(100vw - 32px));
     padding: 0;
     box-sizing: border-box;
     transform: translateY(-50%);
@@ -380,49 +376,35 @@
   }
 
   @keyframes headerSearchIn {
-    from { opacity: 0; transform: translate(8px, -50%) scale(0.98); }
+    from { opacity: 0; transform: translate(4px, -50%) scale(0.99); }
     to   { opacity: 1; transform: translate(0, -50%) scale(1); }
   }
 
   .header__search-form {
-    display: flex; align-items: center; gap: var(--space-2xs);
-    min-height: 44px; padding: 0 5px 0 12px;
+    display: flex; align-items: center;
+    min-height: 42px; padding: 0 12px;
     background: var(--color-background, #0A0A0C);
-    border: 1px solid var(--color-border, rgba(255, 255, 255, 0.14));
-    border-radius: var(--radius-pill, 999px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    transition: border-color var(--dur-fast, 0.2s) var(--ease-out, ease), box-shadow var(--dur-fast, 0.2s) var(--ease-out, ease);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm, 6px);
+    transition: border-color var(--dur-fast, 0.2s) var(--ease-out, ease);
   }
   .header__search-form:focus-within {
-    border-color: var(--color-accent, #C9A24D);
-    box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.12), 0 8px 24px rgba(0, 0, 0, 0.22);
+    border-color: rgba(201, 162, 77, 0.6);
   }
-  .header__search-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; color: var(--color-text-muted, rgba(255, 255, 255, 0.5)); }
-  .header__search-icon svg { width: 18px; height: 18px; }
 
   .header__search-input.field__input {
-    flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 8px 2px;
+    flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 0;
     color: var(--color-text-primary, #fff);
     background: transparent; border: none; border-radius: 0; box-shadow: none;
     font-size: var(--f1, 0.875rem);
   }
   .header__search-input.field__input:hover,
   .header__search-input.field__input:focus { background: transparent; border: none; box-shadow: none; outline: none; }
+  .header__search-input::placeholder { color: var(--color-text-muted, rgba(255, 255, 255, 0.5)); opacity: 1; }
   .header__search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
-
-  .header__search-submit {
-    display: inline-flex; align-items: center; justify-content: center; flex: none;
-    width: 34px; height: 34px; background-color: var(--color-accent, #C9A24D);
-    color: var(--color-text-on-accent, #000000); border: none; border-radius: 50%;
-    cursor: pointer; transition: filter var(--dur-fast, 0.2s) var(--ease-out, ease), transform var(--dur-fast, 0.2s) var(--ease-out, ease);
-  }
-  .header__search-submit svg { width: 18px; height: 18px; }
-  .header__search-submit:hover { filter: brightness(1.12); }
-  .header__search-submit:active { transform: scale(0.94); }
 
   @media (prefers-reduced-motion: reduce) {
     .header__search-panel { animation: none; }
-    .header__search-submit:active { transform: none; }
   }
 
   /* --- ÍCONES (AÇÕES) --- */
