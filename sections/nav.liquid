@@ -113,7 +113,7 @@
             type="search"
             name="q"
             value="{{ search.terms | escape }}"
-            placeholder="Buscar produtos..."
+            placeholder="Buscar..."
             aria-label="{{ 'general.search.search' | t }}"
             class="field__input header__search-input"
             autocomplete="off"
@@ -281,16 +281,17 @@
   }
 
   .header { padding-top: var(--sat, 0px); }
-  .header__left-group { display: flex; align-items: center; gap: var(--space-3xs); }
+  .header__left-group { display: flex; align-items: center; gap: var(--space-3xs); min-width: 0; }
 
   /* --- LOGO REDUZIDO E TRAVADO --- */
   .header__logo-link {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px;
+    min-width: 0; max-width: 100%; min-height: 44px;
     text-decoration: none; z-index: 2;
   }
   .header__logo-image {
     width: {{ section.settings.logo_width }}px;
+    max-width: 100%;
     max-height: 36px;
     height: auto;
     object-fit: contain;
@@ -301,7 +302,11 @@
   }
 
   /* --- MENU DESKTOP --- */
-  .header__nav { flex: 1; display: flex; justify-content: center; }
+  .header__nav {
+    flex: 1; display: flex; justify-content: center;
+    transition: opacity var(--dur-fast, 140ms) var(--ease-out, ease);
+  }
+  .header.header--search-open .header__nav { opacity: 0; pointer-events: none; }
   .header__menu { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); list-style: none; margin: 0; padding: 0; }
   .header__menu-item { position: relative; }
 
@@ -351,35 +356,36 @@
      BUSCA
      ========================================================== */
   .header__search {
-    display: flex; flex-direction: row-reverse; align-items: center;
-    position: relative; min-width: 40px;
+    position: relative; display: block;
+    flex: 0 0 40px; width: 40px; height: 40px;
   }
   .header__search > summary {
-    flex: 0 0 40px; width: 40px; padding: 0; overflow: hidden;
+    position: relative; z-index: 1;
+    width: 40px; height: 40px; padding: 0; overflow: hidden;
     list-style: none; cursor: pointer;
-    transition: flex-basis var(--dur-normal, 220ms) var(--ease-out, ease), width var(--dur-normal, 220ms) var(--ease-out, ease), opacity var(--dur-fast, 140ms) var(--ease-out, ease);
+    transition: opacity var(--dur-fast, 140ms) var(--ease-out, ease);
   }
   .header__search > summary::-webkit-details-marker { display: none; }
   .header__search > summary::marker { content: ''; }
 
   .header__search[open] > summary {
-    flex: 0 0 0; width: 0; height: 40px; padding: 0; overflow: hidden;
     opacity: 0; pointer-events: none;
   }
 
   .header__search-form {
-    flex: 0 0 auto; width: 0; min-width: 0; min-height: 40px;
-    box-sizing: border-box; overflow: hidden; padding: 0;
+    position: absolute; top: 50%; right: 0; z-index: 2;
+    width: 0; height: 40px; min-width: 0; min-height: 40px;
+    box-sizing: border-box; overflow: hidden; padding: 0; margin: 0;
+    transform: translateY(-50%);
     opacity: 0; visibility: hidden;
     border: 0; background: transparent;
     transition:
       width var(--dur-normal, 220ms) var(--ease-out, ease),
-      padding var(--dur-normal, 220ms) var(--ease-out, ease),
       opacity var(--dur-fast, 140ms) var(--ease-out, ease),
       visibility 0s linear var(--dur-normal, 220ms);
   }
   .header__search[open] .header__search-form {
-    width: min(260px, calc(100vw - 120px)); padding: 0 6px;
+    width: min(260px, calc(100vw - 140px)); padding: 0 6px;
     opacity: 1; visibility: visible;
     transition-delay: 0s;
   }
@@ -399,7 +405,7 @@
   }
 
   /* --- ÍCONES (AÇÕES) --- */
-  .header__actions { display: flex; align-items: center; gap: var(--space-3xs); }
+  .header__actions { display: flex; align-items: center; gap: var(--space-3xs); min-width: 0; }
   .header__action-button {
     display: inline-flex; align-items: center; justify-content: center;
     width: 40px; height: 40px; color: var(--color-text-primary, #ffffff); background: transparent; border: none; border-radius: 50%;
@@ -462,7 +468,7 @@
     .header__account--mobile { display: inline-flex; }
 
     .header__inner {
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
       min-height: 64px; padding-top: 8px; padding-bottom: 8px;
       padding-left: var(--page-gutter); padding-right: var(--page-gutter); gap: var(--space-xs);
     }
@@ -471,13 +477,20 @@
     .header__logo-link { grid-column: 2; justify-self: center; }
     .header__logo-link { transition: opacity var(--dur-fast, 140ms) var(--ease-out, ease), visibility 0s linear var(--dur-fast, 140ms); }
     .header.header--search-open .header__logo-link { visibility: hidden; opacity: 0; }
+    .header.header--search-open .header__account--mobile { visibility: hidden; opacity: 0; }
     .header__actions { grid-column: 3; justify-self: end; margin: 0; }
-    .header__cart { order: 1; }
-    .header__search { order: 2; }
+    .header__search { order: 1; }
+    .header__cart { order: 2; }
 
-    .header__logo-image { width: {{ section.settings.logo_width_mobile }}px; max-height: 36px; }
+    .header__logo-image { width: min({{ section.settings.logo_width_mobile }}px, 30vw); max-width: 100%; max-height: 36px; }
 
-    .header__search[open] .header__search-form { width: min(220px, calc(100vw - 104px)); }
+    .header__search[open] .header__search-form { width: min(220px, calc(100vw - 160px)); }
+  }
+
+  @media screen and (max-width: 380px) {
+    .header__inner { grid-template-columns: minmax(40px, 1fr) auto minmax(84px, 1fr); gap: 6px; }
+    .header__account--mobile { display: none !important; }
+    .header__logo-image { width: min({{ section.settings.logo_width_mobile }}px, 28vw); }
   }
 
   @media screen and (min-width: 1001px) {
@@ -585,6 +598,7 @@
 
     var progress = header.querySelector('[data-header-progress]');
     var search = header.querySelector('[data-header-search]');
+    var nav = header.querySelector('.header__nav');
     var drawer = document.getElementById('MobileNav-{{ section.id }}');
     var scrimEl = document.querySelector('[data-mobile-scrim]');
 
@@ -658,6 +672,7 @@
     if (search) {
       search.addEventListener('toggle', function () {
         header.classList.toggle('header--search-open', search.open);
+        if (nav) nav.inert = search.open;
         if (!search.open) return;
         var input = search.querySelector('input[type="search"]');
         if (input) window.setTimeout(function () { input.focus(); }, 100);
