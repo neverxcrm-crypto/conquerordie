@@ -118,6 +118,9 @@
             class="field__input header__search-input"
             autocomplete="off"
           >
+          <button type="button" class="header__search-close" data-header-search-close aria-label="{{ 'accessibility.close' | t }}">
+            {% render 'icon', name: 'close' %}
+          </button>
         </form>
       </details>
 
@@ -387,7 +390,7 @@
   }
 
   .header__search-input.field__input {
-    flex: 1 1 auto; width: 100%; min-width: 0; min-height: 40px; padding: 8px 0;
+    flex: 1 1 auto; width: 100%; min-width: 0; min-height: 40px; padding: 8px 30px 8px 0; box-sizing: border-box;
     color: var(--color-text-primary, #fff);
     background: transparent; border: none; border-radius: 0; box-shadow: none;
     font-size: var(--f1, 0.875rem);
@@ -396,6 +399,17 @@
   .header__search-input.field__input:focus { background: transparent; border: none; box-shadow: none; outline: none; }
   .header__search-input::placeholder { color: var(--color-text-muted, rgba(255, 255, 255, 0.5)); opacity: 1; }
   .header__search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .header__search-close {
+    position: absolute; top: 50%; right: 7px; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+    color: var(--color-text-muted, rgba(255, 255, 255, 0.65)); background: transparent;
+    transform: translateY(-50%); cursor: pointer;
+    transition: color var(--dur-fast, 140ms) var(--ease-out, ease), background-color var(--dur-fast, 140ms) var(--ease-out, ease);
+  }
+  .header__search-close:hover,
+  .header__search-close:focus-visible { color: var(--color-text-primary, #fff); background-color: rgba(255, 255, 255, 0.08); }
+  .header__search-close svg { width: 16px; height: 16px; }
   @media (pointer: coarse) {
     .header__search-input.field__input { font-size: max(16px, var(--f1, 0.875rem)); }
   }
@@ -681,6 +695,15 @@
     }
 
     if (search) {
+      var botaoFecharBusca = search.querySelector('[data-header-search-close]');
+      if (botaoFecharBusca) {
+        botaoFecharBusca.addEventListener('click', function (event) {
+          event.preventDefault();
+          fecharBusca();
+          var resumo = search.querySelector('summary');
+          if (resumo) resumo.focus();
+        });
+      }
       search.addEventListener('toggle', function () {
         header.classList.toggle('header--search-open', search.open);
         if (!search.open) return;
