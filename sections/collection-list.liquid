@@ -1,11 +1,22 @@
 {%- comment -%}
   ============================================================
-  LISTA DE COLEÇÕES — cartões responsivos
+  COLLECTION LIST — "Escolha seu lado"
   ============================================================
 
-  Exibe coleções em cartões de proporção consistente, com o nome e
-  o link visíveis abaixo da imagem. O layout em grade é definido nesta
-  seção; o conteúdo de cada cartão vem do snippet collection-panel.
+  O QUE FAZ:
+  Galeria editorial de coleções curadas pelo lojista. Cada coleção é
+  um painel retrato com a foto inteira e uma FAIXA LATERAL de vidro
+  escuro onde o nome da coleção corre na vertical (lido de baixo
+  para cima, como etiqueta de arara). É o momento de IDENTIFICAÇÃO
+  da narrativa da home.
+
+  ONDE É USADA:
+  Home (templates/index.json) e qualquer página via preset.
+
+  PAINEL:
+  snippets/collection-panel.liquid (markup) + base.css "Collection
+  panel" (estilo). Aqui fica só o layout em volta: intro, acordeão,
+  trilho mobile, entrada e progresso.
 {%- endcomment -%}
 
 {%- liquid
@@ -70,7 +81,7 @@
             cta: section.settings.card_cta,
             show_count: section.settings.show_count,
             count_label: section.settings.count_label,
-            sizes: '(min-width: 1001px) 40vw, 46vw',
+            sizes: '(min-width: 1001px) 40vw, (min-width: 601px) 50vw, 80vw',
             parallax: true
           -%}
         </li>
@@ -321,119 +332,6 @@
   @media (prefers-reduced-motion: reduce) {
     #shopify-section-{{ section.id }} .collection-list__item { transition-duration: 0.01ms !important; }
     .js #shopify-section-{{ section.id }} .collection-list__item[data-reveal] { clip-path: none !important; }
-  }
-
-  /* Cartões de coleção simples, alinhados e sem carrossel lateral. */
-  #shopify-section-{{ section.id }} .collection-list {
-    padding-block: clamp(40px, 6vw, 80px);
-    overflow: visible;
-  }
-  #shopify-section-{{ section.id }} .collection-list__intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
-    align-items: end;
-    gap: clamp(20px, 4vw, 56px);
-    margin-bottom: clamp(24px, 3vw, 36px);
-  }
-  #shopify-section-{{ section.id }} .collection-list__intro .eyebrow { margin-bottom: 10px; }
-  #shopify-section-{{ section.id }} .collection-list__heading {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    text-transform: none;
-  }
-  #shopify-section-{{ section.id }} .collection-list__intro-aside {
-    justify-self: end;
-    gap: 16px;
-    padding-bottom: 2px;
-  }
-  #shopify-section-{{ section.id }} .collection-list__text {
-    max-width: 34ch;
-    line-height: 1.6;
-  }
-  #shopify-section-{{ section.id }} .collection-list__rail {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: clamp(12px, 2vw, 24px);
-    height: auto;
-    overflow: visible;
-    margin: 0;
-    padding: 0;
-  }
-  #shopify-section-{{ section.id }} .collection-list__item {
-    min-width: 0;
-    height: auto;
-    flex: initial;
-    transition: none;
-  }
-  #shopify-section-{{ section.id }} .collection-panel {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    overflow: visible;
-    border-radius: 0;
-    box-shadow: none;
-    background: transparent;
-  }
-  #shopify-section-{{ section.id }} .collection-panel__media {
-    position: relative;
-    inset: auto;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: var(--radius-sm, 8px);
-    background: var(--color-surface, #141416);
-  }
-  #shopify-section-{{ section.id }} .collection-panel__frame {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  #shopify-section-{{ section.id }} .collection-panel__media::after,
-  #shopify-section-{{ section.id }} .collection-panel__shade,
-  #shopify-section-{{ section.id }} .collection-panel__band { display: none !important; }
-  #shopify-section-{{ section.id }} .collection-panel__info {
-    position: static;
-    padding: 14px 0 0;
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto;
-  }
-  #shopify-section-{{ section.id }} .collection-panel__title {
-    margin: 0;
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
-    line-height: 1.25;
-    letter-spacing: 0;
-    text-transform: none;
-    overflow: visible;
-  }
-  #shopify-section-{{ section.id }} .collection-panel__title-inner {
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-  }
-  #shopify-section-{{ section.id }} .collection-panel__text {
-    margin: 6px 0 0;
-    line-height: 1.5;
-  }
-  #shopify-section-{{ section.id }} .collection-panel__meta { margin-top: 10px; }
-  #shopify-section-{{ section.id }} .collection-list__progress { display: none !important; }
-  @media screen and (max-width: 1000px) {
-    #shopify-section-{{ section.id }} .collection-list__intro {
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    #shopify-section-{{ section.id }} .collection-list__intro-aside { justify-self: start; }
-    #shopify-section-{{ section.id }} .collection-list__rail {
-      overflow: visible;
-      touch-action: auto;
-      scroll-snap-type: none;
-    }
-    #shopify-section-{{ section.id }} .collection-list__item { flex: initial; }
-  }
-  @media screen and (max-width: 600px) {
-    #shopify-section-{{ section.id }} .collection-panel__media { aspect-ratio: 4 / 5; }
   }
 </style>
 

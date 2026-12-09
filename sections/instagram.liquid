@@ -1,6 +1,6 @@
 {%- comment -%}
   ============================================================
-  INSTAGRAM — Reels + grade uniforme de publicações
+  INSTAGRAM — Reels Destacado (Autoplay Mudo) + Grid Assimétrica
   ============================================================
 {%- endcomment -%}
 
@@ -140,7 +140,14 @@
     {%- if posts.size > 0 -%}
       <ul class="insta__grade" role="list">
         {%- for bloco in posts limit: 5 -%}
-          <li class="insta__post" {{ bloco.shopify_attributes }}>
+          {%- liquid
+            assign is_featured = false
+            if forloop.index == 5
+              assign is_featured = true
+            endif
+          -%}
+          
+          <li class="insta__post {% if is_featured %}insta__post--destaque{% else %}insta__post--normal{% endif %}" {{ bloco.shopify_attributes }}>
             {%- if bloco.settings.link != blank -%}
               <a
                 class="insta__post-link"
@@ -159,7 +166,7 @@
                   loading: 'lazy',
                   class: 'insta__imagem',
                   widths: '320, 480, 640, 800, 1200',
-                  sizes: '(min-width: 1000px) 30vw, 46vw',
+                  sizes: '(min-width: 1000px) 50vw, 100vw',
                   alt: bloco.settings.alt | default: '' | escape
               }}
             {%- else -%}
@@ -350,7 +357,7 @@
   .insta__capa:hover .insta__play { transform: translate(-50%, -50%) scale(1.08); background-color: rgba(0, 0, 0, 0.85); }
 
   /* ==========================================================
-     GRADE DE FOTOS — cartões iguais e alinhados
+     GRADE DE FOTOS (Assimétrica: 4 Cima + 1 Baixo)
      ========================================================== */
   .insta__grade {
     display: grid;
@@ -381,13 +388,20 @@
 
   @media screen and (min-width: 1000px) {
     .insta__grade {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-content: start;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: max-content 1fr; 
     }
-    .insta__post { aspect-ratio: 1 / 1; }
-    .insta__post:nth-child(4):last-child { grid-column: 2; }
-    .insta__post:nth-child(4):nth-last-child(2) { grid-column: 2; }
-    .insta__post:nth-child(5):last-child { grid-column: 3; }
+    
+    .insta__post--normal {
+      grid-column: span 1;
+      aspect-ratio: 1 / 1; 
+    }
+
+    .insta__post--destaque {
+      grid-column: 1 / -1; 
+      height: 100%; 
+      min-height: 200px; 
+    }
   }
 
   .insta__post-overlay {
@@ -434,14 +448,17 @@
     }
     
     .insta__grade { 
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, 1fr); 
       gap: 12px;
     }
-    .insta__post { aspect-ratio: 1 / 1; }
-    .insta__post:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-      width: calc((100% - 12px) / 2);
-      justify-self: center;
+
+    .insta__post--normal {
+      aspect-ratio: 1 / 1;
+    }
+
+    .insta__post--destaque {
+      grid-column: 1 / -1; 
+      aspect-ratio: 2 / 1; 
     }
   }
 
@@ -555,7 +572,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "A grade aceita até 5 publicações em cartões quadrados, com três colunas no desktop e duas no celular."
+      "content": "A grade aceita um máximo de 5 publicações: as 4 primeiras formam um quadrado perfeito em cima, e a 5ª transforma-se no banner de destaque panorâmico em baixo."
     },
     { "type": "text", "id": "eyebrow", "label": "Chapéu", "default": "Comunidade" },
     { "type": "text", "id": "heading", "label": "Título", "default": "No Instagram" },
