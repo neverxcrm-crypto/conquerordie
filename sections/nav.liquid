@@ -302,11 +302,7 @@
   }
 
   /* --- MENU DESKTOP --- */
-  .header__nav {
-    flex: 1; display: flex; justify-content: center;
-    transition: opacity var(--dur-fast, 140ms) var(--ease-out, ease);
-  }
-  .header.header--search-open .header__nav { opacity: 0; pointer-events: none; }
+  .header__nav { flex: 1; display: flex; justify-content: center; }
   .header__menu { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); list-style: none; margin: 0; padding: 0; }
   .header__menu-item { position: relative; }
 
@@ -385,7 +381,7 @@
       visibility 0s linear var(--dur-normal, 220ms);
   }
   .header__search[open] .header__search-form {
-    width: min(260px, calc(100vw - 140px)); padding: 0 6px;
+    width: var(--header-search-open-width, min(260px, calc(100vw - 140px))); padding: 0 6px;
     opacity: 1; visibility: visible;
     transition-delay: 0s;
   }
@@ -656,13 +652,28 @@
 
     function remedir() {
       medirAltura();
+      ajustarLarguraBusca();
       onScroll();
+    }
+
+    function ajustarLarguraBusca() {
+      if (!search) return;
+      var maxWidth = Math.max(0, Math.min(260, window.innerWidth - 140));
+      if (nav && window.innerWidth > 1000) {
+        var menu = nav.querySelector('.header__menu');
+        if (menu && menu.children.length) {
+          var espacoDisponivel = search.getBoundingClientRect().right - menu.getBoundingClientRect().right - 12;
+          maxWidth = Math.max(0, Math.min(maxWidth, espacoDisponivel));
+        }
+      }
+      search.style.setProperty('--header-search-open-width', maxWidth + 'px');
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', remedir);
     window.addEventListener('load', remedir);
     medirAltura();
+    ajustarLarguraBusca();
     update();
 
     function fecharBusca() {
@@ -672,8 +683,8 @@
     if (search) {
       search.addEventListener('toggle', function () {
         header.classList.toggle('header--search-open', search.open);
-        if (nav) nav.inert = search.open;
         if (!search.open) return;
+        ajustarLarguraBusca();
         var input = search.querySelector('input[type="search"]');
         if (input) window.setTimeout(function () { input.focus(); }, 100);
       });
