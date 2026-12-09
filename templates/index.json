@@ -37,25 +37,42 @@
             "overlay_color": "#000000",
             "overlay_opacity": 0,
             "text_alignment": "left",
-            "eyebrow": "Coleção 21.1",
+            "eyebrow": "new colletiction",
             "heading": "Oversized",
-            "subheading": "Camiseta oversized, modelo 21.1.",
-            "text": "<p>Malha de alta gramatura e caimento amplo.</p>",
-            "button_label": "Ver a coleção",
-            "button_link": "shopify://collections/itens"
+            "subheading": "A nova coleção da Conquer or Die está chegando",
+            "text": "<p>Camisetas oversized modelo 21.1</p>",
+            "button_label": "Ver coleção",
+            "button_link": ""
+          }
+        },
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPT_Image_18_de_set._de_2026_14_37_38.png",
+            "image_mobile": "shopify://shop_images/A1FF48D2-8135-4609-B9EB-FFD142BC5718.png",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "text_alignment": "left",
+            "eyebrow": "Streetwear dark",
+            "heading": "Conquer\nor Die",
+            "subheading": "Descubra o novo padrão",
+            "text": "<p>Mais que roupas, uma mentalidade.</p><p>Conquiste o que é seu.</p>",
+            "button_label": "Comprar agora",
+            "button_link": "shopify://collections/all"
           }
         }
       },
       "block_order": [
-        "slide_CAaQyc"
+        "slide_CAaQyc",
+        "slide_1"
       ],
       "settings": {
-        "height": "default",
+        "height": "tall",
         "content_position": "centro",
-        "autoplay": false,
+        "autoplay": true,
         "autoplay_speed": 6,
-        "show_arrows": false,
-        "show_dots": false
+        "show_arrows": true,
+        "show_dots": true
       }
     },
     "marquee_below_hero_M8HkFV": {
@@ -88,20 +105,28 @@
             "text": "ENVIAMOS PARA TODO O BRASIL",
             "link": ""
           }
+        },
+        "announcement_B4YpTx": {
+          "type": "announcement",
+          "settings": {
+            "text": "FRETE GRÁTIS ACIMA DE R$585!",
+            "link": ""
+          }
         }
       },
       "block_order": [
         "announcement_GmLeGb",
         "announcement_GxLLNk",
         "announcement_DTPTkM",
-        "announcement_KXEyXH"
+        "announcement_KXEyXH",
+        "announcement_B4YpTx"
       ],
       "name": "Marquee Pós-Hero",
       "settings": {
         "speed": 60,
         "item_gap": 40,
-        "enable_gold_effect": false,
-        "enable_italic": false,
+        "enable_gold_effect": true,
+        "enable_italic": true,
         "font_size": 13,
         "font_weight": "700",
         "text_transform": "uppercase",
@@ -119,8 +144,8 @@
     "latest_drop": {
       "type": "featured-collection",
       "settings": {
-        "eyebrow": "Conquer or Die",
-        "heading": "Peças em destaque",
+        "eyebrow": "Últimos lançamentos",
+        "heading": "Produtos mais procurados",
         "collection": "itens",
         "products_to_show": 4,
         "columns_desktop": 4,
@@ -147,20 +172,40 @@
             "title": "",
             "text": ""
           }
+        },
+        "collection_3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/SaveClip.App_810051836_17968657989152191_228375354436273095_n.jpg",
+            "title": "",
+            "text": ""
+          }
+        },
+        "collection_4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/SaveClip.App_809258737_17968657998152191_6658366200642838448_n_1.jpg",
+            "title": "",
+            "text": ""
+          }
         }
       },
       "block_order": [
         "collection_1",
-        "collection_2"
+        "collection_2",
+        "collection_3",
+        "collection_4"
       ],
       "settings": {
-        "eyebrow": "Coleções",
-        "heading": "Escolha sua próxima peça",
-        "text": "Camisetas oversized em malha de alta gramatura.",
-        "button_label": "Ver todas as peças",
+        "eyebrow": "Explore",
+        "heading": "Escolha\nseu lado",
+        "text": "Diferentes estilos. A mesma mentalidade.",
+        "button_label": "Ver coleções",
         "button_link": "",
-        "panel_height": 480,
-        "card_cta": "Ver peças",
+        "panel_height": 600,
+        "card_cta": "Explorar",
         "show_count": true,
         "count_label": "peças"
       }
@@ -191,19 +236,36 @@
             "link": "",
             "alt": ""
           }
+        },
+        "post_r8qXiN": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/SaveClip.App_858088216_18098641706541549_4333021364575912422_n.jpg",
+            "link": "",
+            "alt": ""
+          }
+        },
+        "post_xQPCw4": {
+          "type": "post",
+          "settings": {
+            "link": "",
+            "alt": ""
+          }
         }
       },
       "block_order": [
         "post_re9hpb",
         "post_FXpwGt",
-        "post_nwgCU7"
+        "post_nwgCU7",
+        "post_r8qXiN",
+        "post_xQPCw4"
       ],
       "settings": {
         "eyebrow": "Comunidade",
         "heading": "No Instagram",
         "arroba": "conquerordie_clothing",
         "perfil_url": "https://www.instagram.com/conquerordie_clothing/",
-        "cta_label": "Ver perfil",
+        "cta_label": "",
         "video": "shopify://files/videos/SaveClip.App_AQPUC8O1ee4n1aWJTHaPXVvwgH9oprDT1DLuY22Ir2HRl_rQhzBMWT899edFTbD5maS5shn1R9vLL9uAuRzksgi5nMiMxyGjEvkiRyU.mp4",
         "show_audio_button": true,
         "video_url": "",
@@ -218,7 +280,7 @@
           "type": "benefit",
           "settings": {
             "icon": "quality",
-            "title": "Malha de alta gramatura",
+            "title": "Qualidade premium",
             "text": "Tecidos de alta gramatura"
           }
         },
@@ -226,15 +288,15 @@
           "type": "benefit",
           "settings": {
             "icon": "shipping",
-            "title": "Envio para todo o Brasil",
-            "text": "Frete grátis acima de R$585"
+            "title": "Envio rápido",
+            "text": "Em até 24h"
           }
         },
         "benefit_3": {
           "type": "benefit",
           "settings": {
             "icon": "secure",
-            "title": "Pagamento seguro",
+            "title": "Compra segura",
             "text": "Seus dados protegidos"
           }
         },
@@ -242,7 +304,7 @@
           "type": "benefit",
           "settings": {
             "icon": "support",
-            "title": "Atendimento via WhatsApp",
+            "title": "Atendimento especializado",
             "text": "Suporte via WhatsApp"
           }
         }
@@ -257,11 +319,33 @@
         "image": "shopify://shop_images/ChatGPT_Image_21_de_set._de_2026_16_30_25.png",
         "image_position": "left",
         "image_height": "full",
-        "eyebrow": "A marca",
+        "eyebrow": "The Brand",
         "heading": "Conquer or Die",
-        "text": "<p>Streetwear com camisetas oversized em malha de alta gramatura.</p><p>Conheça a coleção e escolha sua peça.</p>",
-        "button_label": "Conheça a marca",
+        "text": "<p>Não somos apenas uma marca de roupas. Somos um movimento. Uma mentalidade para aqueles que se recusam a ser comuns.</p><p>Conquiste. Evolua. Supere.</p>",
+        "button_label": "Sobre nós",
         "button_link": "shopify://pages/sobre-nos"
+      }
+    },
+    "campaign": {
+      "type": "campaign",
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_23_de_set._de_2026_16_36_37.png",
+        "image_mobile": "shopify://shop_images/ChatGPT_Image_23_de_set._de_2026_16_57_37.png",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "eyebrow": "— New Drop",
+        "heading": "The Street Calls",
+        "text": "O próximo capítulo está chegando.",
+        "button_label": "Ver na pré venda",
+        "button_link": "",
+        "desktop_content_position": "middle",
+        "desktop_text_alignment": "left",
+        "mobile_content_position": "bottom",
+        "mobile_text_alignment": "left",
+        "show_countdown": true,
+        "countdown_label": "Em breve",
+        "countdown_date": "01/10/2026",
+        "countdown_time": "00:00"
       }
     }
   },
@@ -271,7 +355,8 @@
     "marquee_below_hero_M8HkFV",
     "latest_drop",
     "collections",
+    "instagram",
     "brand_story",
-    "instagram"
+    "campaign"
   ]
 }
