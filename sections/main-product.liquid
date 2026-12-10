@@ -99,10 +99,11 @@
 -%}
 
 <section
-  class="pdp page-width"
+  class="pdp page-width scheme-dark"
   data-section-id="{{ section.id }}"
-  data-gallery-style="{{ section.settings.gallery_style | default: 'interactive' }}"
-  data-desktop-layout="{{ section.settings.desktop_layout | default: 'balanced' }}"
+  data-gallery-style="{{ section.settings.gallery_style | default: 'editorial' }}"
+  data-desktop-layout="{{ section.settings.desktop_layout | default: 'gallery_wide' }}"
+  data-media-count="{{ media_count }}"
 >
   <nav class="breadcrumb pdp__breadcrumb" aria-label="{{ 'general.breadcrumb.label' | t }}">
     <ol class="breadcrumb__list" role="list">
@@ -160,7 +161,7 @@
                 {%- assign media_loading = 'lazy' -%}
                 {%- assign media_priority = 'auto' -%}
               {%- endif -%}
-              <li class="product__media-item" data-media-id="{{ media.id }}" data-active="{% if forloop.first %}true{% else %}false{% endif %}">
+              <li class="product__media-item" data-media-id="{{ media.id }}" data-media-type="{{ media.media_type }}" data-active="{% if forloop.first %}true{% else %}false{% endif %}">
                 {%- case media.media_type -%}
                   {%- when 'image' -%}
                     {{
@@ -307,7 +308,7 @@
                 </div>
 
               {%- when 'description' -%}
-                {%- if product.description != blank -%}
+                {%- if product.description != blank and block.settings.layout != 'editorial' -%}
                   {%- if block.settings.in_accordion -%}
                     <div class="accordion" {{ block.shopify_attributes }}>
                       <details class="accordion__item" {% if block.settings.open_by_default %}open{% endif %}>
@@ -665,6 +666,8 @@
     </div>
   </div>
 
+  {% render 'product-story', product: product, section_blocks: section.blocks, section_id: section.id %}
+
   {%- comment -%}
     Lightbox do zoom. Fica dentro da section (e não no fim do body)
     porque <dialog> aberta vai para a "top layer" do navegador: ela
@@ -960,6 +963,29 @@
       "limit": 1,
       "settings": [
         {
+          "type": "select",
+          "id": "layout",
+          "label": "Posição da descrição",
+          "default": "editorial",
+          "options": [
+            { "value": "editorial", "label": "Seção editorial após a compra" },
+            { "value": "purchase", "label": "Dentro do painel de compra" }
+          ]
+        },
+        { "type": "text", "id": "story_eyebrow", "label": "Rótulo da seção", "default": "CONHEÇA A PEÇA" },
+        { "type": "text", "id": "story_title", "label": "Título da seção", "default": "Detalhes do produto" },
+        { "type": "checkbox", "id": "show_story_image", "label": "Usar uma foto adicional do produto", "default": true },
+        {
+          "type": "select",
+          "id": "story_image_position",
+          "label": "Posição da foto",
+          "default": "right",
+          "options": [
+            { "value": "left", "label": "À esquerda" },
+            { "value": "right", "label": "À direita" }
+          ]
+        },
+        {
           "type": "checkbox",
           "id": "in_accordion",
           "default": true,
@@ -1010,8 +1036,9 @@
       "type": "select",
       "id": "gallery_style",
       "label": "Exibição das fotos no desktop",
-      "default": "interactive",
+      "default": "editorial",
       "options": [
+        { "value": "editorial", "label": "Mosaico editorial com todas as fotos" },
         { "value": "interactive", "label": "Uma foto por vez, com miniaturas" },
         { "value": "stacked", "label": "Todas as fotos empilhadas" }
       ]
