@@ -99,7 +99,7 @@
 -%}
 
 <section
-  class="pdp page-width scheme-dark"
+  class="pdp page-width scheme-light"
   data-section-id="{{ section.id }}"
   data-gallery-style="{{ section.settings.gallery_style | default: 'editorial' }}"
   data-desktop-layout="{{ section.settings.desktop_layout | default: 'gallery_wide' }}"
@@ -695,7 +695,7 @@
   que o ScrollSmoother não está ativo, então position: fixed se
   comporta normalmente.
 {%- endcomment -%}
-<div class="pdp__sticky" data-sticky-buy="{{ section.id }}">
+<div class="pdp__sticky scheme-light" data-sticky-buy="{{ section.id }}">
   <div class="pdp__sticky-info">
     <p class="pdp__sticky-titulo">{{ product.title | escape }}</p>
     {%- comment -%}
@@ -974,7 +974,7 @@
         },
         { "type": "text", "id": "story_eyebrow", "label": "Rótulo da seção", "default": "CONHEÇA A PEÇA" },
         { "type": "text", "id": "story_title", "label": "Título da seção", "default": "Detalhes do produto" },
-        { "type": "checkbox", "id": "show_story_image", "label": "Usar uma foto adicional do produto", "default": true },
+        { "type": "checkbox", "id": "show_story_image", "label": "Usar a segunda imagem da galeria do produto", "default": true, "info": "A foto segue a ordem das imagens no cadastro do produto. Reordene a galeria no admin para escolher a imagem exibida aqui." },
         {
           "type": "select",
           "id": "story_image_position",

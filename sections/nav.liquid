@@ -214,11 +214,10 @@
   .header__glass {
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background-color: var(--color-background, #0A0A0C);
-    border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.05));
+    border-bottom: 0;
     box-shadow: none;
     transition:
       background-color var(--hd-duration) var(--hd-ease),
-      border-color var(--hd-duration) var(--hd-ease),
       box-shadow var(--hd-duration) var(--hd-ease),
       backdrop-filter var(--hd-duration) var(--hd-ease);
   }
@@ -249,7 +248,7 @@
     background-color: rgba(10, 10, 12, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.05));
+    border-bottom: 0;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
     background-image: none; 
   }
