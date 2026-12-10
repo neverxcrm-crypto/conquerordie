@@ -3,7 +3,7 @@
   {%- liquid
     assign story_media = blank
     if story_block.settings.show_story_image
-      assign story_media = product.images | reject: 'id', product.featured_media.id | first
+      assign story_media = product.images | slice: 1, 1 | first
     endif
   -%}
   <section class="pdp-story" aria-labelledby="PDPStoryTitle-{{ section_id }}">
