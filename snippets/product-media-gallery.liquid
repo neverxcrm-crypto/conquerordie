@@ -133,6 +133,9 @@
     .pdp[data-gallery-style='editorial'] .pdp__media { display: block; }
     .pdp[data-gallery-style='editorial'] .pdp__thumbs { display: none; }
     .pdp[data-gallery-style='editorial'] .product__media-list {
+      width: 100%;
+      max-width: 560px;
+      margin-inline: auto;
       grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
       grid-template-rows: repeat(2, minmax(0, 1fr));
       grid-auto-flow: row;
@@ -225,10 +228,9 @@
      ========================================================== */
   .pdp__info { min-width: 0; }
   .product__form.pdp__info-inner {
-    padding: clamp(20px, 2.6vw, 36px);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-top: 2px solid var(--color-accent);
+    padding: 0;
+    background: transparent;
+    border: 0;
   }
   @media screen and (min-width: 1001px) {
     .pdp__info {
@@ -659,10 +661,10 @@
      Fundo de superfície e hairline, sem sombra: é informação de
      apoio, não um card que compete com a área de compra. */
   .caimento {
-    padding: var(--space-sm);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
+    padding: var(--space-sm) 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--color-border);
   }
   .caimento__titulo {
     font-family: var(--font-ui-family);
@@ -752,7 +754,9 @@
     margin: 0;
     overflow: hidden;
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 0;
+    max-width: 560px;
+    width: 100%;
   }
   .pdp-story__media img { display: block; width: 100%; height: auto; }
 
@@ -858,6 +862,8 @@
       grid-column: auto;
       grid-row: auto;
       aspect-ratio: auto;
+      width: min(86%, 560px);
+      margin-inline: auto;
       scroll-snap-align: center;
       border-radius: 0;
     }
@@ -888,6 +894,7 @@
     }
 
     .product__title { font-size: var(--f6); }
+    .pdp-story__media { width: 86%; margin-inline: auto; }
     .pdp-story__grid,
     .pdp-story__grid--left { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
     .pdp-story__grid--left .pdp-story__media,
