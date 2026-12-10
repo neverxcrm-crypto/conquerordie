@@ -68,6 +68,18 @@
       var alvo = itens[indice];
       if (!alvo) return;
 
+      /* No modo interativo desktop, a miniatura troca a mídia exibida
+         sem deslocar a página. O modo empilhado mantém a navegação por
+         rolagem; no celular, ambos continuam sendo um carrossel. */
+      if (
+        !galeriaRolaSozinha() &&
+        secao.dataset.galleryStyle === 'interactive' &&
+        window.matchMedia('(min-width: 1001px)').matches
+      ) {
+        marcar(indice);
+        return;
+      }
+
       var motion = window.CODMotion;
       if (!galeriaRolaSozinha() && motion && motion.smoother) {
         motion.scrollTo(alvo);
@@ -84,6 +96,7 @@
     function marcar(indice) {
       miniaturas.forEach(function (b, i) { b.setAttribute('aria-current', i === indice ? 'true' : 'false'); });
       pontos.forEach(function (b, i) { b.setAttribute('aria-current', i === indice ? 'true' : 'false'); });
+      itens.forEach(function (item, i) { item.setAttribute('data-active', i === indice ? 'true' : 'false'); });
     }
 
     miniaturas.forEach(function (botao, i) {

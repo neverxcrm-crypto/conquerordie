@@ -98,7 +98,12 @@
   endif
 -%}
 
-<section class="pdp page-width" data-section-id="{{ section.id }}">
+<section
+  class="pdp page-width"
+  data-section-id="{{ section.id }}"
+  data-gallery-style="{{ section.settings.gallery_style | default: 'interactive' }}"
+  data-desktop-layout="{{ section.settings.desktop_layout | default: 'balanced' }}"
+>
   <nav class="breadcrumb pdp__breadcrumb" aria-label="{{ 'general.breadcrumb.label' | t }}">
     <ol class="breadcrumb__list" role="list">
       <li class="breadcrumb__item"><a href="{{ routes.root_url }}">{{ 'general.breadcrumb.home' | t }}</a></li>
@@ -155,7 +160,7 @@
                 {%- assign media_loading = 'lazy' -%}
                 {%- assign media_priority = 'auto' -%}
               {%- endif -%}
-              <li class="product__media-item" data-media-id="{{ media.id }}">
+              <li class="product__media-item" data-media-id="{{ media.id }}" data-active="{% if forloop.first %}true{% else %}false{% endif %}">
                 {%- case media.media_type -%}
                   {%- when 'image' -%}
                     {{
@@ -989,6 +994,28 @@
     }
   ],
   "settings": [
+    { "type": "header", "content": "Layout da página" },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Proporção da galeria e compra (desktop)",
+      "default": "balanced",
+      "options": [
+        { "value": "balanced", "label": "Equilibrada" },
+        { "value": "gallery_wide", "label": "Mais espaço para as fotos" },
+        { "value": "info_wide", "label": "Mais espaço para as informações" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "gallery_style",
+      "label": "Exibição das fotos no desktop",
+      "default": "interactive",
+      "options": [
+        { "value": "interactive", "label": "Uma foto por vez, com miniaturas" },
+        { "value": "stacked", "label": "Todas as fotos empilhadas" }
+      ]
+    },
     { "type": "header", "content": "Estoque" },
     { "type": "paragraph", "content": "Usa o estoque real da variante. Só aparece quando a loja controla estoque e não permite venda sem saldo — nunca é um contador inventado." },
     { "type": "checkbox", "id": "show_low_stock", "default": true, "label": "Avisar quando restam poucas peças" },
