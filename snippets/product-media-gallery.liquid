@@ -29,11 +29,15 @@
   /* ==========================================================
      LAYOUT
      ========================================================== */
+  .section-main-product { background-color: var(--cod-black-deep); }
   .pdp {
     padding-top: var(--space-md);
     padding-bottom: var(--space-section);
+    color: var(--color-text-primary);
   }
   .pdp__breadcrumb { margin-bottom: var(--space-md); }
+  .pdp__breadcrumb a { color: var(--color-text-muted); }
+  .pdp__breadcrumb a:hover { color: var(--color-text-primary); }
 
   .pdp__grid {
     display: grid;
@@ -126,6 +130,42 @@
     .pdp[data-gallery-style='interactive'] .product__media-item:not([data-active='true']) {
       display: none;
     }
+    .pdp[data-gallery-style='editorial'] .pdp__media { display: block; }
+    .pdp[data-gallery-style='editorial'] .pdp__thumbs { display: none; }
+    .pdp[data-gallery-style='editorial'] .product__media-list {
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: row;
+      gap: clamp(8px, 1vw, 14px);
+    }
+    .pdp[data-gallery-style='editorial'] .product__media-item[data-media-type='image'] {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+    }
+    .pdp[data-gallery-style='editorial'] .product__media-item[data-media-type='image'] img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .pdp[data-gallery-style='editorial'] .product__media-item:first-child {
+      grid-column: 1;
+      grid-row: span 2;
+      aspect-ratio: 4 / 5;
+    }
+    .pdp[data-gallery-style='editorial'][data-media-count='1'] .product__media-list,
+    .pdp[data-gallery-style='editorial'][data-media-count='2'] .product__media-list {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+    .pdp[data-gallery-style='editorial'][data-media-count='1'] .product__media-item:first-child,
+    .pdp[data-gallery-style='editorial'][data-media-count='2'] .product__media-item:first-child {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .pdp[data-gallery-style='editorial'][data-media-count='2'] .product__media-item:nth-child(2) {
+      aspect-ratio: auto;
+    }
   }
   .product__media-item {
     position: relative;
@@ -184,6 +224,12 @@
      COLUNA DE INFORMAÇÃO
      ========================================================== */
   .pdp__info { min-width: 0; }
+  .product__form.pdp__info-inner {
+    padding: clamp(20px, 2.6vw, 36px);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+  }
   @media screen and (min-width: 1001px) {
     .pdp__info {
       position: sticky;
@@ -663,6 +709,53 @@
   }
 
   /* ==========================================================
+     HISTÓRIA DA PEÇA — descrição fora do painel de decisão
+     ========================================================== */
+  .pdp-story {
+    margin-top: clamp(56px, 8vw, 112px);
+    padding-top: clamp(28px, 4vw, 56px);
+    border-top: 1px solid var(--color-border);
+  }
+  .pdp-story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 7vw, 104px);
+    align-items: center;
+  }
+  .pdp-story__grid--left { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .pdp-story__grid--left .pdp-story__media { grid-column: 1; grid-row: 1; }
+  .pdp-story__grid--left .pdp-story__copy { grid-column: 2; grid-row: 1; }
+  .pdp-story__grid--text-only { grid-template-columns: minmax(0, 1fr); }
+  .pdp-story__grid--text-only .pdp-story__copy { grid-column: 1; grid-row: auto; }
+  .pdp-story__copy { min-width: 0; max-width: 62ch; }
+  .pdp-story__eyebrow {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-accent-readable);
+    font-size: var(--f0);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .pdp-story__title {
+    margin: 0 0 var(--space-md);
+    font-family: var(--font-display-family);
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-display);
+  }
+  .pdp-story__description { color: var(--color-text-secondary); }
+  .pdp-story__description h2,
+  .pdp-story__description h3,
+  .pdp-story__description h4 { color: var(--color-text-primary); }
+  .pdp-story__media {
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .pdp-story__media img { display: block; width: 100%; height: auto; }
+
+  /* ==========================================================
      LIGHTBOX — zoom da foto
      ==========================================================
      <dialog> nativo: o navegador entrega de graça o foco preso
@@ -742,6 +835,7 @@
      a compra migra para a barra fixa. */
   @media screen and (max-width: 1000px) {
     .pdp__grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+    .pdp[data-desktop-layout] .pdp__grid { grid-template-columns: minmax(0, 1fr); }
 
     .pdp__media { grid-template-columns: 1fr; gap: var(--space-2xs); }
     .pdp__thumbs { display: none; }
@@ -749,6 +843,7 @@
     .product__media-list {
       grid-auto-flow: column;
       grid-auto-columns: 100%;
+      grid-template-columns: none;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
@@ -759,6 +854,9 @@
     }
     .product__media-list::-webkit-scrollbar { display: none; }
     .product__media-item {
+      grid-column: auto;
+      grid-row: auto;
+      aspect-ratio: auto;
       scroll-snap-align: center;
       border-radius: 0;
     }
@@ -789,6 +887,10 @@
     }
 
     .product__title { font-size: var(--f6); }
+    .pdp-story__grid,
+    .pdp-story__grid--left { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+    .pdp-story__grid--left .pdp-story__media,
+    .pdp-story__grid--left .pdp-story__copy { grid-column: 1; grid-row: auto; }
     .pdp__sticky { display: flex; }
     /* Espaço para a barra fixa não cobrir o fim da página */
     .pdp { padding-bottom: calc(var(--space-section) + 64px + var(--sab, 0px)); }

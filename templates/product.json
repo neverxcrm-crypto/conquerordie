@@ -20,6 +20,14 @@
           "type": "title",
           "settings": {}
         },
+        "neverx_crm_neverx_reviews_dTbA34": {
+          "type": "shopify://apps/neverx-crm/blocks/neverx-reviews/01a1c65c-2fc9-7cef-a4d8-a286930bab6a",
+          "settings": {
+            "limit": 20,
+            "margin": "lg",
+            "theme": "design"
+          }
+        },
         "price": {
           "type": "price",
           "settings": {
@@ -68,6 +76,11 @@
         "description": {
           "type": "description",
           "settings": {
+            "layout": "editorial",
+            "story_eyebrow": "CONHEÇA A PEÇA",
+            "story_title": "Detalhes do produto",
+            "show_story_image": true,
+            "story_image_position": "right",
             "in_accordion": true,
             "accordion_title": "Descrição",
             "open_by_default": false
@@ -81,28 +94,12 @@
             "page": "",
             "open_by_default": false
           }
-        },
-        "detalhes": {
-          "type": "accordion",
-          "settings": {
-            "title": "Detalhes do produto",
-            "content": "<p>Composição, modelagem e cuidados de lavagem.</p>",
-            "page": "",
-            "open_by_default": false
-          }
-        },
-        "neverx_crm_neverx_reviews_dTbA34": {
-          "type": "shopify://apps/neverx-crm/blocks/neverx-reviews/01a1c65c-2fc9-7cef-a4d8-a286930bab6a",
-          "settings": {
-            "limit": 20,
-            "margin": "lg",
-            "theme": "design"
-          }
         }
       },
       "block_order": [
         "eyebrow",
         "title",
+        "neverx_crm_neverx_reviews_dTbA34",
         "price",
         "variant_picker",
         "caimento",
@@ -110,13 +107,11 @@
         "buy_buttons",
         "trust",
         "description",
-        "entrega",
-        "detalhes",
-        "neverx_crm_neverx_reviews_dTbA34"
+        "entrega"
       ],
       "settings": {
-        "desktop_layout": "balanced",
-        "gallery_style": "interactive",
+        "desktop_layout": "gallery_wide",
+        "gallery_style": "editorial",
         "show_low_stock": true,
         "low_stock_threshold": 5
       }
