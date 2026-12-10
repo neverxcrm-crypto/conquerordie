@@ -38,6 +38,12 @@
             "size_guide": ""
           }
         },
+        "caimento": {
+          "type": "caimento",
+          "settings": {
+            "titulo": "Caimento"
+          }
+        },
         "quantity": {
           "type": "quantity",
           "settings": {}
@@ -99,6 +105,7 @@
         "title",
         "price",
         "variant_picker",
+        "caimento",
         "quantity",
         "buy_buttons",
         "trust",
@@ -108,6 +115,8 @@
         "neverx_crm_neverx_reviews_dTbA34"
       ],
       "settings": {
+        "desktop_layout": "balanced",
+        "gallery_style": "interactive",
         "show_low_stock": true,
         "low_stock_threshold": 5
       }
