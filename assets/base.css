@@ -13,11 +13,11 @@
     (.product-grid, .card-product__*), texto rico (.rte).
 
   OBSERVACOES:
-  Todas as cores vem dos tokens semanticos definidos em
+  As cores comuns vem dos tokens semanticos definidos em
   snippets/css-variables.liquid (--color-background, --color-surface,
   --color-text-*, --color-border, --color-accent, --color-button-*).
-  Nenhum hexadecimal e declarado aqui: trocar a paleta e feito
-  apenas nos tokens.
+  A variante .button--primary-outline mantem branco e preto fixos para
+  preservar contraste quando o botao fica sobre uma imagem.
   A tipografia vem dos tokens --font-ui-family / --font-display-family,
   --font-weight-*, --leading-* e --tracking-*, tambem em css-variables.
   Breakpoint mobile em 1000px. Alvos interativos respeitam o
@@ -303,6 +303,41 @@ html:has([class*='section-aviso'] + .section-header) { --aviso-altura: 40px; }
   color: var(--color-button-secondary-text);
   background-color: var(--color-button-secondary-background-hover);
   border-color: var(--color-button-secondary-border-hover);
+}
+
+/* CTA primário para superfícies com imagem e overlay escuro.
+   Mantém contorno leve no repouso e inverte para branco no hover. */
+.button--primary-outline {
+  min-height: var(--control-h-lg, 52px);
+  padding: 16px 32px;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold, 600);
+  letter-spacing: 0.05em;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.button--primary-outline:hover {
+  color: #000000;
+  background-color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.button--primary-outline svg {
+  flex: 0 0 auto;
+  transition: transform 0.3s ease;
+}
+
+.button--primary-outline:hover svg { transform: translateX(4px); }
+.button--primary-outline:focus-visible { outline-color: #ffffff; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button--primary-outline svg { transition: none; }
+  .button--primary-outline:hover svg { transform: none; }
 }
 
 .button[disabled],
