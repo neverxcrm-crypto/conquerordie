@@ -116,6 +116,64 @@
   </div>
 </section>
 
+<script>
+  (function () {
+    var secao = document.querySelector('.marquee-hero[data-section-id="{{ section.id }}"]');
+    if (!secao) return;
+    var trilha = secao.querySelector('.marquee-hero__track');
+    var caixa = secao.querySelector('.marquee-hero__track-container');
+    if (!trilha || !caixa) return;
+
+    /* Cada grupo precisa ser mais largo que a faixa visível; senão, em
+       monitor largo, sobra vão antes do grupo seguinte entrar. Os
+       avisos de UM ciclo são repetidos (nos dois grupos, para eles
+       continuarem idênticos e o -50% encaixar) até cobrir a tela. */
+    function completar() {
+      var grupos = trilha.querySelectorAll('.marquee-hero__group');
+      if (grupos.length < 2) return;
+      var ciclo = {{ ciclo }};
+      var base = Array.prototype.slice.call(grupos[0].children, 0, ciclo);
+      if (!base.length) return;
+      var alvo = caixa.clientWidth + 200;
+      var largura = grupos[0].getBoundingClientRect().width;
+      /* Largura 0 = a faixa ainda não foi diagramada (content-visibility
+         fora da tela, aba em segundo plano). Medir agora daria um laço
+         inútil; o próximo resize ou a entrada na tela refaz a conta. */
+      if (!largura || !alvo) return;
+      var porCiclo = base.reduce(function (soma, el) { return soma + el.getBoundingClientRect().width; }, 0);
+      if (!porCiclo) return;
+      var faltam = Math.min(20, Math.ceil((alvo - largura) / porCiclo));
+      while (faltam-- > 0) {
+        for (var g = 0; g < grupos.length; g++) {
+          for (var i = 0; i < base.length; i++) {
+            var copia = base[i].cloneNode(true);
+            copia.removeAttribute('data-shopify-editor-block');
+            if (g > 0) {
+              var links = copia.querySelectorAll('a');
+              for (var l = 0; l < links.length; l++) links[l].setAttribute('tabindex', '-1');
+            }
+            grupos[g].appendChild(copia);
+          }
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', completar);
+    } else {
+      requestAnimationFrame(completar);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) completar(); }).observe(secao);
+    }
+    var espera;
+    window.addEventListener('resize', function () {
+      clearTimeout(espera);
+      espera = setTimeout(completar, 150);
+    });
+  })();
+</script>
+
 <style>
   /* ==========================================================
      ESTRUTURA BASE
@@ -174,13 +232,13 @@
     align-items: center;
     flex-shrink: 0 !important; /* Impede que o grupo seja esmagado pelo flexbox */
 
-    /* Rede de segurança para pouco conteúdo: com um aviso curto numa
-       tela ultrawide, a trilha poderia ser mais estreita que o
-       container e a metade do ciclo mostraria um vazio à direita.
-       Com cada grupo valendo no mínimo uma tela, a trilha tem no
-       mínimo duas — e o -50% continua caindo exatamente no início do
-       segundo grupo, porque os dois grupos são sempre idênticos. */
-    min-width: 100%;
+    /* SEM min-width: 100% aqui. A porcentagem era resolvida contra a
+       trilha (que soma os dois grupos), então cada grupo ganhava o
+       DOBRO da largura do próprio texto: metade aviso, metade vazio.
+       O -50% da animação então percorria esse vazio e a faixa
+       "acabava" no meio de cada volta. Quem garante que o grupo cubra
+       telas largas agora é o script abaixo, que repete os avisos até
+       o grupo ser mais largo que a faixa. */
   }
 
   .marquee-hero__item {
