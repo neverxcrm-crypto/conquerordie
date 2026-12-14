@@ -89,7 +89,7 @@
         "entrega": {
           "type": "accordion",
           "settings": {
-            "title": "Entrega e devolução",
+            "title": "Entrega, trocas e devoluções",
             "content": "<p>Enviamos para todo o Brasil. Prazo e valor calculados no checkout. Trocas e devoluções em até 30 dias.</p>",
             "page": "",
             "open_by_default": false
@@ -106,8 +106,8 @@
         "quantity",
         "buy_buttons",
         "trust",
-        "description",
-        "entrega"
+        "entrega",
+        "description"
       ],
       "settings": {
         "desktop_layout": "gallery_wide",

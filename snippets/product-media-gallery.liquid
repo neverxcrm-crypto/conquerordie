@@ -266,10 +266,9 @@
   }
 
   .product__price { display: grid; gap: var(--space-3xs); margin: 0; }
-  /* O valor principal da compra é a informação que decide a
-     compra: destaca com o acento do tema (dourado), mantendo o
-     preço de comparação/desconto em tom neutro. */
-  .pdp .product__price .price__regular { color: var(--color-accent); }
+  /* O preço principal precisa manter contraste forte no fundo claro.
+     O dourado permanece nos detalhes e nos estados de destaque. */
+  .pdp .product__price .price__regular { color: var(--color-text-primary); }
   .pdp .product__price .price__compare,
   .pdp .product__price .price__sale { color: var(--color-text-muted); }
   .pdp__parcelas,
