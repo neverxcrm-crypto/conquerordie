@@ -67,7 +67,7 @@
         "slide_1"
       ],
       "settings": {
-        "height": "short",
+        "height": "tall",
         "content_position": "centro",
         "autoplay": false,
         "autoplay_speed": 6,
@@ -240,13 +240,13 @@
         "heading": "No Instagram",
         "arroba": "conquerordie_clothing",
         "perfil_url": "https://www.instagram.com/conquerordie_clothing/",
-        "cta_label": "",
+        "cta_label": "Seguir no Instagram",
         "video": "shopify://files/videos/SaveClip.App_AQPUC8O1ee4n1aWJTHaPXVvwgH9oprDT1DLuY22Ir2HRl_rQhzBMWT899edFTbD5maS5shn1R9vLL9uAuRzksgi5nMiMxyGjEvkiRyU.mp4",
         "show_audio_button": true,
         "video_url": "",
         "video_descricao": "",
         "reels_lado": "esquerda",
-        "video_autoplay": false
+        "video_autoplay": true
       }
     },
     "brand_story": {
