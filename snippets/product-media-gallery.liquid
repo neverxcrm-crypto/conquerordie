@@ -43,7 +43,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
     gap: clamp(28px, 4vw, 72px);
-    align-items: start;
+    /* Stretch: as colunas da grid compartilham a mesma altura da
+       linha (a coluna de compra não termina antes da imagem). */
+    align-items: stretch;
   }
 
   .pdp[data-desktop-layout='gallery_wide'] .pdp__grid {
@@ -134,7 +136,9 @@
     .pdp[data-gallery-style='editorial'] .pdp__thumbs { display: none; }
     .pdp[data-gallery-style='editorial'] .product__media-list {
       width: 100%;
-      max-width: 500px;
+      /* Usa mais da coluna da galeria (centrada), em vez de
+         deixar uma margem grande dos lados. */
+      max-width: min(560px, 100%);
       margin-inline: auto;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       grid-template-rows: auto auto;
@@ -235,7 +239,9 @@
     .pdp__info {
       position: sticky;
       top: calc(var(--header-height) + var(--aviso-altura, 0px) + var(--space-md));
-      align-self: start;
+      /* stretch (herdado da .pdp__grid): a coluna de compra
+         acompanha a altura da linha, sem o "buraco" no rodapé. */
+      align-self: stretch;
     }
   }
   .pdp__info-inner { display: grid; gap: var(--space-sm); }
@@ -260,6 +266,12 @@
   }
 
   .product__price { display: grid; gap: var(--space-3xs); margin: 0; }
+  /* O valor principal da compra é a informação que decide a
+     compra: destaca com o acento do tema (dourado), mantendo o
+     preço de comparação/desconto em tom neutro. */
+  .pdp .product__price .price__regular { color: var(--color-accent); }
+  .pdp .product__price .price__compare,
+  .pdp .product__price .price__sale { color: var(--color-text-muted); }
   .pdp__parcelas,
   .product__unit-price,
   .product__tax {
@@ -714,8 +726,8 @@
      HISTÓRIA DA PEÇA — descrição fora do painel de decisão
      ========================================================== */
   .pdp-story {
-    margin-top: clamp(56px, 8vw, 112px);
-    padding-top: clamp(28px, 4vw, 56px);
+    margin-top: var(--space-section);
+    padding-top: var(--space-md);
     border-top: 1px solid var(--color-border);
   }
   .pdp-story__grid {

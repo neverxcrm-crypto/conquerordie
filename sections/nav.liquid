@@ -355,11 +355,11 @@
      ========================================================== */
   .header__search {
     position: relative; display: block;
-    flex: 0 0 40px; width: 40px; height: 40px;
+    flex: 0 0 44px; width: 44px; height: 44px;
   }
   .header__search > summary {
     position: relative; z-index: 1;
-    width: 40px; height: 40px; padding: 0; overflow: hidden;
+    width: 44px; height: 44px; padding: 0; overflow: hidden;
     list-style: none; cursor: pointer;
     transition: opacity var(--dur-fast, 140ms) var(--ease-out, ease);
   }
@@ -372,7 +372,7 @@
 
   .header__search-form {
     position: absolute; top: 50%; right: 0; z-index: 2;
-    width: 0; height: 40px; min-width: 0; min-height: 40px;
+    width: 0; height: 44px; min-width: 0; min-height: 44px;
     box-sizing: border-box; overflow: hidden; padding: 0; margin: 0;
     transform: translateY(-50%);
     opacity: 0; visibility: hidden;
@@ -389,7 +389,7 @@
   }
 
   .header__search-input.field__input {
-    flex: 1 1 auto; width: 100%; min-width: 0; min-height: 40px; padding: 8px 30px 8px 0; box-sizing: border-box;
+    flex: 1 1 auto; width: 100%; min-width: 0; min-height: 44px; padding: 8px 30px 8px 0; box-sizing: border-box;
     color: var(--color-text-primary, #fff);
     background: transparent; border: none; border-radius: 0; box-shadow: none;
     font-size: var(--f1, 0.875rem);
@@ -414,10 +414,12 @@
   }
 
   /* --- ÍCONES (AÇÕES) --- */
-  .header__actions { display: flex; align-items: center; gap: var(--space-3xs); min-width: 0; }
+  /* Espaço à direita do grupo (busca, conta, carrinho), espelhando o
+     offset do logo da esquerda (gap do .header__inner). */
+  .header__actions { display: flex; align-items: center; gap: var(--space-3xs); min-width: 0; margin-right: clamp(12px, 2vw, 24px); }
   .header__action-button {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 40px; height: 40px; color: var(--color-text-primary, #ffffff); background: transparent; border: none; border-radius: 50%;
+    width: 44px; height: 44px; color: var(--color-text-primary, #ffffff); background: transparent; border: none; border-radius: 50%;
     cursor: pointer; transition: background-color var(--dur-fast, 0.2s) var(--ease-out, ease), transform var(--dur-fast, 0.2s) var(--ease-out, ease);
   }
   .header__action-button svg { width: 20px; height: 20px; }
