@@ -87,6 +87,7 @@
         >
           <div class="sobre__capitulo-media" data-reveal>
             {%- if block.settings.image != blank -%}
+              {%- assign img_alt = block.settings.image.alt | default: block.settings.title -%}
               {{
                 block.settings.image
                 | image_url: width: 1200
@@ -95,7 +96,7 @@
                   class: 'sobre__capitulo-foto',
                   widths: '400, 600, 800, 1000, 1200',
                   sizes: '(min-width: 1001px) 46vw, 100vw',
-                  alt: block.settings.image.alt | default: block.settings.title | escape
+                  alt: img_alt
               }}
             {%- else -%}
               <div class="sobre__capitulo-foto sobre__capitulo-vazio">

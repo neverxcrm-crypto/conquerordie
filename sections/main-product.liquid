@@ -164,6 +164,7 @@
               <li class="product__media-item" data-media-id="{{ media.id }}" data-media-type="{{ media.media_type }}" data-active="{% if forloop.first %}true{% else %}false{% endif %}">
                 {%- case media.media_type -%}
                   {%- when 'image' -%}
+                    {%- assign img_alt = media.alt | default: product.title -%}
                     {{
                       media
                       | image_url: width: 1920
@@ -172,7 +173,7 @@
                         fetchpriority: media_priority,
                         sizes: '(min-width: 1001px) 50vw, 100vw',
                         widths: '360, 540, 720, 900, 1080, 1440, 1920',
-                        alt: media.alt | default: product.title | escape
+                        alt: img_alt
                     }}
                     <button
                       type="button"
@@ -281,6 +282,22 @@
                     {%- assign parcela = current_variant.price | divided_by: vezes | money -%}
                     <p class="pdp__parcelas" data-parcelas>
                       {{ 'products.product.installments_html' | t: count: vezes, price: parcela }}
+                    </p>
+                  {%- endif -%}
+
+                  {%- comment -%}
+                    PIX: no Brasil o desconto à vista é argumento de venda
+                    tão forte quanto o parcelamento. Só aparece quando o
+                    lojista informa o percentual — que precisa ser o MESMO
+                    aplicado no checkout (app de pagamento / desconto
+                    automático). Com 0, nada é exibido.
+                  {%- endcomment -%}
+                  {%- assign pix_pct = block.settings.pix_discount | default: 0 -%}
+                  {%- if pix_pct > 0 -%}
+                    {%- assign pix_fator = 100 | minus: pix_pct -%}
+                    {%- assign pix_valor = current_variant.price | times: pix_fator | divided_by: 100 | money -%}
+                    <p class="pdp__pix" data-pix>
+                      {{ 'products.product.pix_html' | t: price: pix_valor, percent: pix_pct }}
                     </p>
                   {%- endif -%}
 
@@ -430,6 +447,8 @@
                   {%- endcomment -%}
                   {%- assign bloco_preco = section.blocks | where: 'type', 'price' | first -%}
                   {%- assign vezes_json = bloco_preco.settings.installments_count | default: 10 -%}
+                  {%- assign pix_pct_json = bloco_preco.settings.pix_discount | default: 0 -%}
+                  {%- assign pix_fator_json = 100 | minus: pix_pct_json -%}
                   <script type="application/json" data-variant-json>
                     [
                       {%- for variant in product.variants -%}
@@ -458,6 +477,8 @@
                           "low_stock_html": {%- if v_baixo -%}{{ 'products.product.low_stock_html' | t: count: variant.inventory_quantity | json }}{%- else -%}null{%- endif -%},
                           "featured_media_id": {{ variant.featured_media.id | json }},
                           "installments_html": {{ 'products.product.installments_html' | t: count: vezes_json, price: parcela_json | json }},
+                          {%- assign pix_json = variant.price | times: pix_fator_json | divided_by: 100 | money -%}
+                          "pix_html": {{ 'products.product.pix_html' | t: price: pix_json, percent: pix_pct_json | json }},
                           "price_html": {%- capture variant_price_html -%}{% render 'price', product: variant, use_variant: false, show_compare: true, price_class: 'price--pdp' %}{%- endcapture -%}{{ variant_price_html | strip_newlines | json }}
                         }{%- unless forloop.last -%},{%- endunless -%}
                       {%- endfor -%}
@@ -809,6 +830,17 @@
           "unit": "x",
           "default": 10,
           "label": "Número de parcelas"
+        },
+        {
+          "type": "range",
+          "id": "pix_discount",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "%",
+          "default": 0,
+          "label": "Desconto no PIX",
+          "info": "Mostra o preço à vista no PIX abaixo do parcelamento. Use o MESMO percentual configurado no checkout. 0 = não exibir."
         }
       ]
     },

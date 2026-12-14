@@ -117,13 +117,13 @@
     margin-bottom: clamp(28px, 4vw, 56px);
   }
   #shopify-section-{{ section.id }} .collection-list__intro .eyebrow { margin-bottom: 18px; }
+  /* Mesmo título de seção do resto da home (vitrine, marca,
+     Instagram): sans, caixa normal, mesma escala. Era a única seção
+     em serifa caixa-alta e o dobro do tamanho — parecia outra loja. */
   #shopify-section-{{ section.id }} .collection-list__heading {
-    font-family: var(--font-display-family, inherit);
-    font-size: var(--f8, 2.5rem);
+    font-size: clamp(var(--f5), 4vw, var(--f7));
     font-weight: var(--font-weight-bold, 700);
-    line-height: 0.95;
-    letter-spacing: var(--tracking-display, -0.02em);
-    text-transform: uppercase;
+    line-height: 0.98;
     margin: 0;
     text-wrap: balance;
   }

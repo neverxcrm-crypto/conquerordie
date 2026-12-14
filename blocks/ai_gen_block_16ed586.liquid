@@ -402,6 +402,30 @@
     .neverx-whatsapp-{{ ai_gen_id }}__launcher,
     .neverx-whatsapp-{{ ai_gen_id }}__action { transition: none; }
   }
+  /* ----------------------------------------------------------
+     CONVIVÊNCIA COM OS OUTROS ELEMENTOS FIXOS DO RODAPÉ
+     ----------------------------------------------------------
+     1. Barra fixa de compra da PDP (até 1000px): o botão redondo
+        caía exatamente em cima de "Adicionar ao carrinho". Quando a
+        barra aparece, ele sobe a altura dela.
+     2. Cartão "Em destaque" (activity-popup) no celular: ocupa a
+        largura toda no rodapé e o botão cobria os tamanhos dele.
+        O cartão passa a terminar antes do botão. */
+  @media screen and (max-width: 1000px) {
+    .neverx-whatsapp-{{ ai_gen_id }}__launcher,
+    .neverx-whatsapp-{{ ai_gen_id }}__panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body:has(.pdp__sticky.is-visivel):not(.bloquear) .neverx-whatsapp-{{ ai_gen_id }}__launcher,
+    body:has(.pdp__sticky.is-visivel):not(.bloquear) .neverx-whatsapp-{{ ai_gen_id }}__panel {
+      transform: translateY(calc(-64px - var(--sab, 0px)));
+    }
+  }
+  @media screen and (max-width: 749px) {
+    body:has(.neverx-whatsapp-{{ ai_gen_id }}__launcher) .destaque-flutuante:not(.destaque-flutuante--mob-topo) {
+      right: calc(max(16px, env(safe-area-inset-right)) + 56px + 8px);
+    }
+  }
 {% endstyle %}
 
 <neverx-whatsapp-{{ ai_gen_id }}

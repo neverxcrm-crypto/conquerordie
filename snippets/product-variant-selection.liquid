@@ -205,6 +205,9 @@
       var parcelas = section.querySelector('[data-parcelas]');
       if (parcelas && variant.installments_html) { parcelas.innerHTML = variant.installments_html; }
 
+      var pix = section.querySelector('[data-pix]');
+      if (pix && variant.pix_html) { pix.innerHTML = variant.pix_html; }
+
       /* Leva a galeria até a mídia da variante.
          'inline' entrou junto com 'block' porque no celular a galeria
          rola na HORIZONTAL: sem ele, escolher outra cor não mexia a

@@ -21,6 +21,7 @@
         {%- when 'brand' -%}
           <div class="footer__block footer__block--brand" {{ block.shopify_attributes }}>
             {%- if block.settings.logo != blank -%}
+              {%- assign img_alt = shop.name -%}
               {{
                 block.settings.logo
                 | image_url: width: 400
@@ -29,7 +30,7 @@
                   widths: '150, 300, 400',
                   width: block.settings.logo_width | default: 160,
                   height: 160 | divided_by: block.settings.logo.aspect_ratio,
-                  alt: shop.name | escape
+                  alt: img_alt
               }}
             {%- else -%}
               <p class="footer__brand-name">{{ shop.name }}</p>
@@ -283,6 +284,9 @@
   
   .footer__text { font-size: var(--f1, 13px); line-height: 1.6; color: var(--color-text-secondary, #a1a1a1); }
   .footer__newsletter-subtext { margin-bottom: 16px; }
+  /* Os outros títulos ganham o respiro do <summary> do acordeão; o da
+     newsletter não tem summary e colava no texto de baixo. */
+  .footer__block--newsletter .footer__heading { margin-bottom: 16px; }
 
   /* Bloco de Contato */
   .footer__contact-info { display: flex; flex-direction: column; gap: var(--space-2xs); }

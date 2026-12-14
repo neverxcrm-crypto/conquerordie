@@ -96,6 +96,7 @@
   <a href="{{ card_product.url }}" class="card-product__link">
     <div class="card-product__media" style="padding-bottom: {{ 1 | divided_by: ratio | times: 100 }}%;">
       {%- if card_product.featured_media -%}
+        {%- assign img_alt = card_product.featured_media.alt | default: card_product.title -%}
         {{
           card_product.featured_media
           | image_url: width: 720
@@ -104,7 +105,7 @@
             class: 'card-product__image card-product__image--primary',
             widths: '180, 360, 540, 720',
             sizes: card_sizes,
-            alt: card_product.featured_media.alt | default: card_product.title | escape
+            alt: img_alt
         }}
         {%- comment -%}
           Segunda imagem (troca no hover) — NAO e mais um <img>.
@@ -152,14 +153,14 @@
             type="submit"
             class="card-product__quick-add"
             aria-label="{{ 'products.product.add_to_cart' | t }} — {{ card_product.title | escape }}"
-          >+</button>
+          >{% render 'icon', name: 'plus' %}</button>
         </form>
       {%- else -%}
         <a
           href="{{ card_product.url }}"
           class="card-product__quick-add"
           aria-label="{{ 'products.product.choose_options' | t }} — {{ card_product.title | escape }}"
-        >+</a>
+        >{% render 'icon', name: 'plus' %}</a>
       {%- endif -%}
     </div>
   {%- endif -%}
