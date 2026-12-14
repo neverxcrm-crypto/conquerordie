@@ -297,7 +297,7 @@
         "image_height": "full",
         "eyebrow": "SOBRE A MARCA",
         "heading": "Conquer or Die",
-        "text": "<p>Uma marca de roupas streetwear. Conheça as peças e a história da Conquer or Die.</p>",
+        "text": "<p>Conquer or Die é streetwear para quem encara cada dia como uma conquista: tecido encorpado, corte oversized e acabamento que aguenta o ritmo.</p>",
         "button_label": "Conheça a marca",
         "button_link": "shopify://pages/sobre-nos"
       }
@@ -309,10 +309,10 @@
         "image_mobile": "shopify://shop_images/ChatGPT_Image_23_de_set._de_2026_16_57_37.png",
         "overlay_color": "#000000",
         "overlay_opacity": 30,
-        "eyebrow": "CONQUER OR DIE",
-        "heading": "Conheça a coleção",
-        "text": "Explore os produtos disponíveis na loja.",
-        "button_label": "Ver produtos",
+        "eyebrow": "Coleção completa",
+        "heading": "Vista a conquista",
+        "text": "Camisetas e moletons oversized de alta gramatura, com envio em até 24h.",
+        "button_label": "Comprar agora",
         "button_link": "shopify://collections/all",
         "desktop_content_position": "middle",
         "desktop_text_alignment": "left",
@@ -321,7 +321,50 @@
         "show_countdown": false,
         "countdown_label": "",
         "countdown_date": "",
-        "countdown_time": "00:00"
+        "countdown_time": "00:00",
+        "show_product": true,
+        "product_label": "Peça da campanha"
+      }
+    },
+    "manifesto": {
+      "type": "manifesto",
+      "blocks": {
+        "pilar_1": {
+          "type": "pilar",
+          "settings": {
+            "title": "Tecidos de alta gramatura",
+            "text": "Malha encorpada, que mantém o caimento lavagem após lavagem."
+          }
+        },
+        "pilar_2": {
+          "type": "pilar",
+          "settings": {
+            "title": "Modelagem oversized",
+            "text": "Ombro caído e comprimento estudado para o caimento streetwear."
+          }
+        },
+        "pilar_3": {
+          "type": "pilar",
+          "settings": {
+            "title": "Envio em até 24h",
+            "text": "Pedido confirmado, pedido despachado — sem espera."
+          }
+        }
+      },
+      "block_order": [
+        "pilar_1",
+        "pilar_2",
+        "pilar_3"
+      ],
+      "settings": {
+        "scheme": "dark",
+        "eyebrow": "Manifesto",
+        "heading": "Feito para quem <em>não aceita</em> o meio-termo.",
+        "text": "<p>Streetwear de alta gramatura, modelagem oversized e acabamento pensado para durar. Para quem veste aquilo em que acredita.</p>",
+        "button_label": "Comprar a coleção",
+        "button_link": "shopify://collections/all",
+        "link_label": "Nossa história",
+        "link_url": "shopify://pages/sobre-nos"
       }
     }
   },
@@ -330,6 +373,7 @@
     "hero",
     "marquee_below_hero_M8HkFV",
     "latest_drop",
+    "manifesto",
     "collections",
     "brand_story",
     "instagram",

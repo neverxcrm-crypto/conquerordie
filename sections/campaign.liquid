@@ -133,10 +133,123 @@
         </ul>
       </div>
     {%- endif -%}
+
+    {%- comment -%}
+      Peça da campanha: a imagem vende um visual, e o cartão leva
+      direto ao produto, com preço. Sem produto escolhido, usa o
+      primeiro disponível da loja; desligue em "Mostrar produto".
+    {%- endcomment -%}
+    {%- liquid
+      assign destaque = section.settings.product
+      if destaque == blank and section.settings.show_product
+        for p in collections.all.products limit: 8
+          if p.available
+            assign destaque = p
+            break
+          endif
+        endfor
+      endif
+    -%}
+    {%- if section.settings.show_product and destaque != blank -%}
+      <a href="{{ destaque.url }}" class="campaign__produto animate-el" style="--item-index: 6;">
+        <span class="campaign__produto-media">
+          {%- if destaque.featured_media -%}
+            {%- assign img_alt = destaque.featured_media.alt | default: destaque.title -%}
+            {{
+              destaque.featured_media
+              | image_url: width: 240
+              | image_tag: loading: 'lazy', widths: '120, 240', sizes: '80px', alt: img_alt
+            }}
+          {%- endif -%}
+        </span>
+        <span class="campaign__produto-info">
+          <span class="campaign__produto-eyebrow">{{ section.settings.product_label | default: 'Peça da campanha' | escape }}</span>
+          <span class="campaign__produto-title">{{ destaque.title | escape }}</span>
+          <span class="campaign__produto-price">
+            {%- if destaque.compare_at_price > destaque.price -%}
+              <s>{{ destaque.compare_at_price | money }}</s>
+            {%- endif -%}
+            {{ destaque.price | money }}
+          </span>
+        </span>
+        <span class="campaign__produto-go" aria-hidden="true">{% render 'icon', name: 'arrow-right' %}</span>
+      </a>
+    {%- endif -%}
   </div>
 </div>
 
 <style>
+  .campaign__produto {
+    position: absolute;
+    right: var(--page-gutter);
+    bottom: var(--space-lg);
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    width: min(380px, calc(100% - 2 * var(--page-gutter)));
+    padding: 12px 16px 12px 12px;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    background-color: rgba(10, 10, 12, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--media-radius, 8px);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    transition: border-color var(--dur-normal) var(--ease-out), background-color var(--dur-normal) var(--ease-out);
+  }
+  .campaign__produto:hover { border-color: var(--color-accent); background-color: rgba(10, 10, 12, 0.78); }
+  .campaign__produto-media {
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+  .campaign__produto-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .campaign__produto-info { display: grid; gap: 3px; min-width: 0; font-family: var(--font-ui-family); }
+  .campaign__produto-eyebrow {
+    font-size: var(--f0);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-accent-readable);
+  }
+  .campaign__produto-title {
+    font-size: var(--f1);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .campaign__produto-price { font-size: var(--f1); font-variant-numeric: tabular-nums; }
+  .campaign__produto-price s { margin-right: 6px; color: var(--color-text-muted); }
+  .campaign__produto-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--cod-black, #000);
+    transition: transform var(--dur-normal) var(--ease-out);
+  }
+  .campaign__produto-go svg { width: 16px; height: 16px; }
+  .campaign__produto:hover .campaign__produto-go { transform: translateX(3px); }
+  @media screen and (max-width: 749px) {
+    .campaign__produto {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      grid-template-columns: 60px minmax(0, 1fr) auto;
+    }
+  }
+
   /* ==========================================================
      ESTRUTURA BASE E MÍDIA
      ========================================================== */
@@ -573,10 +686,11 @@
       ],
       "default": "left"
     },
-    {
-      "type": "header",
-      "content": "Cronómetro (Countdown)"
-    },
+    { "type": "header", "content": "Produto em destaque" },
+    { "type": "checkbox", "id": "show_product", "label": "Mostrar produto", "default": true },
+    { "type": "product", "id": "product", "label": "Produto", "info": "Vazio: usa o primeiro produto disponível da loja." },
+    { "type": "text", "id": "product_label", "label": "Rótulo do produto", "default": "Peça da campanha" },
+    { "type": "header", "content": "Cronômetro (contagem regressiva)" },
     { 
       "type": "checkbox", 
       "id": "show_countdown", 
