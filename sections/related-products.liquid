@@ -22,7 +22,7 @@
       {%- if recommendations.products_count > 0 -%}
         <div class="relacionados__topo">
           {%- if section.settings.eyebrow != blank -%}
-            <p class="relacionados__eyebrow animate-el">{{ section.settings.eyebrow | escape }}</p>
+            <p class="eyebrow relacionados__eyebrow animate-el">{{ section.settings.eyebrow | escape }}</p>
           {%- endif -%}
           {%- if section.settings.heading != blank -%}
             <h2 class="relacionados__titulo animate-el">{{ section.settings.heading | escape }}</h2>
@@ -45,7 +45,7 @@
       {%- endcomment -%}
       <div class="relacionados__topo" aria-hidden="true">
         {%- if section.settings.eyebrow != blank -%}
-          <p class="relacionados__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          <p class="eyebrow relacionados__eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
         {%- if section.settings.heading != blank -%}
           <h2 class="relacionados__titulo">{{ section.settings.heading | escape }}</h2>
@@ -85,33 +85,27 @@
     /* ==========================================================
        TOPO E TIPOGRAFIA
        ========================================================== */
+    /* Mesmo cabeçalho das vitrines da home (featured-collection):
+       alinhado à esquerda, fio de ouro no rótulo e uma hairline
+       fechando o topo. Centralizado e em outro tamanho, parecia uma
+       seção de outro tema colada no fim da página de produto. */
     .relacionados__topo {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: var(--space-2xs, 8px);
-      margin-bottom: clamp(32px, 5vw, 56px);
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: var(--space-block, clamp(32px, 4vw, 48px));
     }
 
-    .relacionados__eyebrow {
-      font-family: var(--font-heading-family, inherit);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--color-accent, #C9A24D);
-      margin: 0;
-    }
+    .relacionados__eyebrow { margin: 0; }
 
     .relacionados__titulo {
-      font-family: var(--font-heading-family, inherit);
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      font-size: clamp(var(--f5), 4vw, var(--f7));
+      line-height: 0.98;
       margin: 0;
-      color: var(--color-text-primary, #ffffff);
+      color: var(--color-text-primary);
     }
 
     /* ==========================================================

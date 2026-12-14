@@ -36,6 +36,19 @@
     color: var(--color-text-primary);
   }
   .pdp__breadcrumb { margin-bottom: var(--space-md); }
+  /* O último item repete o H1 logo abaixo. Numa linha só, com
+     reticências: nome longo em caixa alta virava duas ou três
+     linhas de trilha empurrando a foto para baixo no celular. */
+  .pdp__breadcrumb .breadcrumb__list { flex-wrap: nowrap; min-width: 0; }
+  .pdp__breadcrumb .breadcrumb__item { flex: none; }
+  .pdp__breadcrumb .breadcrumb__item[aria-current='page'] {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   .pdp__breadcrumb a { color: var(--color-text-muted); }
   .pdp__breadcrumb a:hover { color: var(--color-text-primary); }
 
@@ -134,44 +147,40 @@
     }
     .pdp[data-gallery-style='editorial'] .pdp__media { display: block; }
     .pdp[data-gallery-style='editorial'] .pdp__thumbs { display: none; }
+    /* MOSAICO EDITORIAL — a galeria ocupa a coluna inteira.
+       Antes a lista era limitada a 560px e centralizada: numa coluna
+       de ~800px sobravam duas faixas vazias e as fotos (o que vende
+       a peça) saíam menores que o texto ao lado. Agora é o padrão das
+       grandes marcas de moda: grade de duas colunas, todas as fotos
+       no mesmo recorte 3:4, encostadas por um fio de 8px. Com número
+       ímpar de fotos a primeira ocupa a largura toda (foto de capa),
+       e a grade nunca termina com um buraco. */
     .pdp[data-gallery-style='editorial'] .product__media-list {
       width: 100%;
-      /* Usa mais da coluna da galeria (centrada), em vez de
-         deixar uma margem grande dos lados. */
-      max-width: min(560px, 100%);
-      margin-inline: auto;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      grid-auto-flow: row;
-      gap: clamp(8px, 1vw, 14px);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
-    .pdp[data-gallery-style='editorial'] .product__media-item[data-media-type='image'] {
-      display: block;
-      aspect-ratio: auto;
+    .pdp[data-gallery-style='editorial'] .product__media-item {
+      aspect-ratio: 3 / 4;
+      background-color: var(--color-surface);
     }
     .pdp[data-gallery-style='editorial'] .product__media-item[data-media-type='image'] img {
       width: 100%;
-      height: auto;
-      object-fit: initial;
+      height: 100%;
+      object-fit: cover;
     }
-    .pdp[data-gallery-style='editorial'] .product__media-item:first-child {
-      grid-column: 1;
-      grid-row: span 2;
-      aspect-ratio: auto;
+    .pdp[data-gallery-style='editorial'] .product__media-item:first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 5;
     }
-    .pdp[data-gallery-style='editorial'][data-media-count='1'] .product__media-list,
-    .pdp[data-gallery-style='editorial'][data-media-count='2'] .product__media-list {
+    /* Uma foto só: ela é a galeria — largura total, proporção natural. */
+    .pdp[data-gallery-style='editorial'][data-media-count='1'] .product__media-list {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto;
     }
-    .pdp[data-gallery-style='editorial'][data-media-count='1'] .product__media-item:first-child,
-    .pdp[data-gallery-style='editorial'][data-media-count='2'] .product__media-item:first-child {
-      grid-column: 1;
-      grid-row: auto;
-    }
-    .pdp[data-gallery-style='editorial'][data-media-count='2'] .product__media-item:nth-child(2) {
+    .pdp[data-gallery-style='editorial'][data-media-count='1'] .product__media-item:first-child {
       aspect-ratio: auto;
     }
+    .pdp[data-gallery-style='editorial'][data-media-count='1'] .product__media-item img { height: auto; }
   }
   .product__media-item {
     position: relative;
@@ -268,9 +277,9 @@
   .product__price { display: grid; gap: var(--space-3xs); margin: 0; }
   /* O preço principal precisa manter contraste forte no fundo claro.
      O dourado permanece nos detalhes e nos estados de destaque. */
-  .pdp .product__price .price__regular { color: var(--color-text-primary); }
-  .pdp .product__price .price__compare,
-  .pdp .product__price .price__sale { color: var(--color-text-muted); }
+  .pdp .product__price .price__regular,
+  .pdp .product__price .price__sale { color: var(--color-text-primary); }
+  .pdp .product__price .price__compare { color: var(--color-text-muted); }
   .pdp__parcelas,
   .product__unit-price,
   .product__tax {
@@ -284,6 +293,15 @@
     color: var(--color-text-secondary);
     font-weight: var(--font-weight-semibold);
   }
+  .pdp__pix {
+    margin: 0;
+    font-family: var(--font-ui-family);
+    font-size: var(--f1);
+    line-height: var(--leading-ui);
+    color: var(--color-text-secondary);
+  }
+  .pdp__pix strong { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+  .pdp__pix span { color: var(--color-success); font-weight: var(--font-weight-medium); }
 
   .product__description { margin: 0; }
 
@@ -398,6 +416,17 @@
 
   /* ---------- Quantidade ---------- */
   .product__quantity { display: grid; gap: var(--space-2xs); }
+  /* Mesmo tratamento de rótulo do "TAMANHO:" logo acima — eram dois
+     estilos de label diferentes na mesma coluna. */
+  .product__quantity .field__label {
+    margin: 0;
+    font-family: var(--font-ui-family);
+    font-size: var(--f0);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
   .quantity-selector {
     display: inline-flex;
     align-items: center;
@@ -512,9 +541,21 @@
      dali, viram decoracao de rodape. */
   .pdp__trust {
     margin-top: var(--space-xs);
-    padding-top: var(--space-xs);
+    padding-top: var(--space-sm);
     border-top: 1px solid var(--color-border);
+    /* Três colunas iguais sempre: com auto-fit a terceira garantia
+       caía sozinha na linha de baixo no celular (2 + 1). */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-sm);
   }
+  .pdp__trust .trust-row__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: var(--f0);
+    letter-spacing: 0.01em;
+  }
+  .pdp__trust .trust-row__item svg { width: 18px; height: 18px; margin-top: 0; }
 
   /* ==========================================================
      COMPARTILHAR — acao terciaria, peso terciario
@@ -656,8 +697,17 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .pdp__sticky .price { font-size: var(--f1); color: var(--color-text-primary); }
-  .pdp__sticky .price__compare { color: var(--color-text-muted); }
+  /* Na barra o preço precisa caber numa linha: riscado + atual lado a
+     lado, sem o selo (a barra é para agir, não para reler a oferta). */
+  .pdp__sticky .price {
+    flex-wrap: nowrap;
+    gap: var(--space-2xs);
+    font-size: var(--f1);
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+  .pdp__sticky .price__compare { color: var(--color-text-muted); font-size: var(--f0); }
+  .pdp__sticky .price__badge { display: none; }
   .pdp__sticky .button { flex: none; padding-inline: var(--space-md); }
 
   /* ==========================================================
@@ -868,15 +918,26 @@
       margin-inline: calc(var(--page-gutter) * -1);
     }
     .product__media-list::-webkit-scrollbar { display: none; }
+    /* Ponta a ponta, uma foto por tela, todas no mesmo recorte 3:4:
+       a altura do carrossel não pula quando uma foto tem outra
+       proporção, e o botão de compra não muda de lugar ao deslizar. */
     .product__media-item {
       grid-column: auto;
       grid-row: auto;
-      aspect-ratio: auto;
-      width: min(86%, 560px);
-      margin-inline: auto;
-      scroll-snap-align: center;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
       border-radius: 0;
+      background-color: var(--color-surface);
     }
+    .product__media-item[data-media-type='image'] img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pdp__media--unica .product__media-item { aspect-ratio: auto; }
+    .pdp__media--unica .product__media-item img { height: auto; }
 
     .pdp__dots {
       display: flex;
@@ -904,7 +965,7 @@
     }
 
     .product__title { font-size: var(--f6); }
-    .pdp-story__media { width: 86%; margin-inline: auto; }
+    .pdp-story__media { width: 100%; max-width: none; }
     .pdp-story__grid,
     .pdp-story__grid--left { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
     .pdp-story__grid--left .pdp-story__media,

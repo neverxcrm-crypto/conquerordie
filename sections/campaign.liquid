@@ -43,6 +43,7 @@
             "
             sizes="100vw"
           >
+          {%- assign img_alt = section.settings.image.alt | default: section.settings.heading -%}
           {{
             section.settings.image
             | image_url: width: 2600
@@ -51,10 +52,11 @@
               class: 'campaign__image',
               widths: '900, 1200, 1600, 2000, 2600',
               sizes: '100vw',
-              alt: section.settings.image.alt | default: section.settings.heading | escape
+              alt: img_alt
           }}
         </picture>
       {%- else -%}
+        {%- assign img_alt = section.settings.image.alt | default: section.settings.heading -%}
         {{
           section.settings.image
           | image_url: width: 2600
@@ -63,7 +65,7 @@
             class: 'campaign__image',
             widths: '900, 1200, 1600, 2000, 2600',
             sizes: '100vw',
-            alt: section.settings.image.alt | default: section.settings.heading | escape
+            alt: img_alt
         }}
       {%- endif -%}
     {%- else -%}

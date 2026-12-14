@@ -37,8 +37,12 @@
 
   assign money_price = target.price | money
   assign on_sale = false
+  assign desconto_pct = 0
   if compare_at and compare_at > target.price
     assign on_sale = true
+    # Percentual real (compare_at vs preço), arredondado para baixo:
+    # nunca anunciar um desconto maior do que o praticado.
+    assign desconto_pct = compare_at | minus: target.price | times: 100 | divided_by: compare_at | floor
   endif
 
   assign price_varies = false
@@ -57,7 +61,14 @@
       <s class="price__compare">{{ compare_at | money }}</s>
       <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
       <span class="price__sale">{{ money_price }}</span>
-      <span class="price__badge">{{ 'products.product.on_sale' | t }}</span>
+      {%- if desconto_pct > 0 -%}
+        <span class="price__badge" title="{{ 'products.product.on_sale' | t }}">
+          <span aria-hidden="true">-{{ desconto_pct }}%</span>
+          <span class="visually-hidden">{{ 'products.product.on_sale' | t }}: -{{ desconto_pct }}%</span>
+        </span>
+      {%- else -%}
+        <span class="price__badge">{{ 'products.product.on_sale' | t }}</span>
+      {%- endif -%}
     {%- else -%}
       <span class="price__regular">{{ money_price }}</span>
     {%- endif -%}

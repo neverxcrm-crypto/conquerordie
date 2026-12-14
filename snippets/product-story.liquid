@@ -17,6 +17,7 @@
       </div>
       {%- if story_media != blank -%}
         <figure class="pdp-story__media">
+          {%- assign img_alt = story_media.alt | default: product.title -%}
           {{
             story_media
             | image_url: width: 1600
@@ -24,7 +25,7 @@
               loading: 'lazy',
               sizes: '(min-width: 1001px) 46vw, 100vw',
               widths: '480, 720, 960, 1200, 1600',
-              alt: story_media.alt | default: product.title | escape
+              alt: img_alt
           }}
         </figure>
       {%- endif -%}

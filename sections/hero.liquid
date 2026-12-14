@@ -78,6 +78,7 @@
                   "
                   sizes="100vw"
                 >
+                {%- assign img_alt = block.settings.image.alt | default: block.settings.heading -%}
                 {{
                   block.settings.image
                   | image_url: width: 3000
@@ -87,10 +88,11 @@
                     class: 'hero__image',
                     widths: '900, 1200, 1600, 2000, 2600, 3000',
                     sizes: '100vw',
-                    alt: block.settings.image.alt | default: block.settings.heading | escape
+                    alt: img_alt
                 }}
               </picture>
             {%- else -%}
+              {%- assign img_alt = block.settings.image.alt | default: block.settings.heading -%}
               {{
                 block.settings.image
                 | image_url: width: 3000
@@ -100,7 +102,7 @@
                   class: 'hero__image',
                   widths: '900, 1200, 1600, 2000, 2600, 3000',
                   sizes: '100vw',
-                  alt: block.settings.image.alt | default: block.settings.heading | escape
+                  alt: img_alt
               }}
             {%- endif -%}
           {%- else -%}
@@ -592,33 +594,41 @@
   }
 
   /* Setas Laterais Desktop */
+  /* Setas no rodapé, à esquerda, na mesma linha das bolinhas.
+     No meio da altura elas caíam em cima do título (a seta esquerda
+     cobria o "O" de "Oversized" em qualquer slide alinhado à
+     esquerda) — o texto e o controle disputavam o mesmo lugar. */
   .hero__arrow {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+    top: auto;
+    bottom: calc(clamp(20px, 3.5vh, 36px) - 2px);
     z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
-    background-color: rgba(255, 255, 255, 0.08);
+    width: 44px;
+    height: 44px;
+    background-color: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     color: var(--color-text-primary);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 50%;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition:
+      background-color var(--dur-normal, 0.3s) var(--ease-out, ease),
+      border-color var(--dur-normal, 0.3s) var(--ease-out, ease),
+      transform var(--dur-fast, 0.15s) var(--ease-out, ease);
   }
   .hero__arrow:hover {
-    background-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.18);
     border-color: rgba(255, 255, 255, 0.5);
-    transform: translateY(-50%) scale(1.08);
   }
-  .hero__arrow svg { width: 22px; height: 22px; }
-  .hero__arrow--prev { left: 32px; }
-  .hero__arrow--next { right: 32px; }
+  .hero__arrow:active { transform: scale(0.94); }
+  .hero__arrow svg { width: 18px; height: 18px; }
+  /* À esquerda: o canto direito é do botão flutuante de WhatsApp. */
+  .hero__arrow--prev { left: max(var(--page-gutter, 24px), var(--sal, 0px)); }
+  .hero__arrow--next { left: calc(max(var(--page-gutter, 24px), var(--sal, 0px)) + 44px + 8px); }
 
   /* ==========================================================
      INDICADOR MICRO (Bolinhas Horizontais no Rodapé)
@@ -924,7 +934,7 @@
         }
       }, { passive: true });
 
-      if (Shopify.designMode) {
+      if (window.Shopify && window.Shopify.designMode) {
         document.addEventListener('shopify:block:select', function(event) {
           if (event.detail.sectionId !== '{{ section.id }}') return;
           clearInterval(autoPlayInterval);

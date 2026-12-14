@@ -1647,6 +1647,26 @@ a.pagination__item:hover { color: var(--color-text-primary); border-color: var(-
 .price--pdp { font-size: var(--f5); }
 .price--pdp .price__compare { font-size: var(--f3); }
 
+/* Selo de desconto: uma etiqueta compacta ("-23%"), não uma palavra
+   solta no tamanho do preço. Ouro com texto escuro — a mesma dupla
+   do badge da foto no card, então a promoção se reconhece igual na
+   grade e na ficha. align-self: center tira o selo da linha de base,
+   onde ele ficava pendurado abaixo dos números. */
+.price__badge {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  font-size: var(--f0);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-on-accent);
+  background-color: var(--color-accent);
+  border-radius: var(--radius-xs, 2px);
+}
+
 /* --------------------------------------------------------------------------
    PREÇO QUE ACABOU DE MUDAR — trocar de variante precisa ser perceptível
    --------------------------------------------------------------------------
@@ -1763,6 +1783,16 @@ a.pagination__item:hover { color: var(--color-text-primary); border-color: var(-
   content-visibility: auto;
   contain-intrinsic-size: 600px;
   contain-intrinsic-size: auto 600px;
+}
+
+/* O banner sobe por baixo da header com margem negativa. Com
+   content-visibility a section ganha contain: paint e recorta essa
+   parte: o topo do hero sumia e sobrava uma faixa clara atras da
+   header transparente sempre que outra section (WhatsApp, avisos)
+   entrava antes dele e o empurrava para a 3a posicao. */
+#MainContent > .shopify-section:has(.hero) {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
 }
 
 /* ==========================================================

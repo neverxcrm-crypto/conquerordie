@@ -159,6 +159,7 @@
             {%- endif -%}
 
             {%- if bloco.settings.imagem != blank -%}
+              {%- assign img_alt = bloco.settings.alt | default: '' -%}
               {{
                 bloco.settings.imagem
                 | image_url: width: 1200
@@ -167,7 +168,7 @@
                   class: 'insta__imagem',
                   widths: '320, 480, 640, 800, 1200',
                   sizes: '(min-width: 1000px) 50vw, 100vw',
-                  alt: bloco.settings.alt | default: '' | escape
+                  alt: img_alt
               }}
             {%- else -%}
               <span class="insta__imagem insta__imagem--vazia"></span>
@@ -498,6 +499,11 @@
       grid-column: 1 / -1; 
       aspect-ratio: 2 / 1; 
     }
+
+    /* Três fotos numa grade de duas sobravam com um buraco no fim.
+       Com 3, as três dividem a mesma linha. */
+    .insta--posts-3 .insta__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .insta--posts-3 .insta__post--destaque { grid-column: auto; aspect-ratio: 1 / 1; }
   }
 
   @media screen and (max-width: 480px) {

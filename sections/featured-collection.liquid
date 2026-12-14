@@ -25,7 +25,7 @@
   show_view_all só aparece se total_products > limit exibido.
 {%- endcomment -%}
 {%- liquid
-  assign collection = collections[section.settings.collection]
+  assign collection = section.settings.collection
   assign limit = section.settings.products_to_show | plus: 0
   assign total_products = collection.all_products_count | plus: 0
 -%}
@@ -87,7 +87,7 @@
   }
   .featured-collection__eyebrow { margin-bottom: 12px; }
   .featured-collection__heading {
-    max-width: 14ch;
+    max-width: 22ch;
     font-size: clamp(var(--f5), 4vw, var(--f7));
     line-height: 0.98;
     margin: 0;

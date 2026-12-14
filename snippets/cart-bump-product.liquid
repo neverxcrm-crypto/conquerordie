@@ -32,6 +32,7 @@
 <div class="cart-bump-product">
   <a href="{{ product.url }}" class="cart-bump-product__media" tabindex="-1" aria-hidden="true">
     {%- if product.featured_media -%}
+      {%- assign img_alt = product.featured_media.alt | default: product.title -%}
       {{
         product.featured_media
         | image_url: width: 200
@@ -40,7 +41,7 @@
           widths: '100, 200',
           sizes: '72px',
           class: 'cart-bump-product__image',
-          alt: product.featured_media.alt | default: product.title | escape
+          alt: img_alt
       }}
     {%- endif -%}
   </a>

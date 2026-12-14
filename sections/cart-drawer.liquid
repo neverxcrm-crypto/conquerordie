@@ -145,7 +145,7 @@
           </a>
 
           {%- liquid
-            assign empty_collection = collections[section.settings.empty_collection]
+            assign empty_collection = section.settings.empty_collection
             assign empty_products = empty_collection.products
           -%}
           {%- if empty_products.size > 0 -%}
@@ -156,6 +156,7 @@
                   <li class="cart-drawer__suggestion">
                     <a href="{{ product.url }}" class="cart-drawer__suggestion-link">
                       {%- if product.featured_media -%}
+                        {%- assign img_alt = product.featured_media.alt | default: product.title -%}
                         {{
                           product.featured_media
                           | image_url: width: 200
@@ -164,7 +165,7 @@
                             widths: '100, 200',
                             sizes: '64px',
                             class: 'cart-drawer__suggestion-image',
-                            alt: product.featured_media.alt | default: product.title | escape
+                            alt: img_alt
                         }}
                       {%- endif -%}
                       <span class="cart-drawer__suggestion-copy">
@@ -214,6 +215,7 @@
               <li class="cart-item-drawer" data-cart-line="{{ forloop.index }}">
                 <a href="{{ item.url }}" class="cart-item-drawer__media" tabindex="-1" aria-hidden="true">
                   {%- if item.image -%}
+                    {%- assign img_alt = item.image.alt -%}
                     {{
                       item.image
                       | image_url: width: 300
@@ -222,7 +224,7 @@
                         widths: '100, 200, 300',
                         sizes: '88px',
                         class: 'cart-item-drawer__image',
-                        alt: item.image.alt | escape
+                        alt: img_alt
                     }}
                   {%- endif -%}
                 </a>
