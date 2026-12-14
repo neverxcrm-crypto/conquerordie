@@ -144,6 +144,48 @@
         "show_view_all": true
       }
     },
+    "manifesto": {
+      "type": "manifesto",
+      "blocks": {
+        "pilar_1": {
+          "type": "pilar",
+          "settings": {
+            "title": "Tecidos de alta gramatura",
+            "text": "Malha encorpada, que mantém o caimento lavagem após lavagem."
+          }
+        },
+        "pilar_2": {
+          "type": "pilar",
+          "settings": {
+            "title": "Modelagem oversized",
+            "text": "Ombro caído e comprimento estudado para o caimento streetwear."
+          }
+        },
+        "pilar_3": {
+          "type": "pilar",
+          "settings": {
+            "title": "Envio em até 24h",
+            "text": "Pedido confirmado, pedido despachado — sem espera."
+          }
+        }
+      },
+      "block_order": [
+        "pilar_1",
+        "pilar_2",
+        "pilar_3"
+      ],
+      "settings": {
+        "scheme": "dark",
+        "image_position": "left",
+        "eyebrow": "A marca",
+        "heading": "Feito para quem não aceita o meio-termo.",
+        "text": "<p>Streetwear de alta gramatura, modelagem oversized e acabamento pensado para durar. Para quem veste aquilo em que acredita.</p>",
+        "button_label": "Comprar a coleção",
+        "button_link": "shopify://collections/all",
+        "link_label": "Nossa história",
+        "link_url": "shopify://pages/sobre-nos"
+      }
+    },
     "collections": {
       "type": "collection-list",
       "blocks": {
@@ -242,64 +284,11 @@
         "perfil_url": "https://www.instagram.com/conquerordie_clothing/",
         "cta_label": "Seguir no Instagram",
         "video": "shopify://files/videos/SaveClip.App_AQPUC8O1ee4n1aWJTHaPXVvwgH9oprDT1DLuY22Ir2HRl_rQhzBMWT899edFTbD5maS5shn1R9vLL9uAuRzksgi5nMiMxyGjEvkiRyU.mp4",
+        "video_autoplay": true,
         "show_audio_button": true,
         "video_url": "",
         "video_descricao": "",
-        "reels_lado": "esquerda",
-        "video_autoplay": true
-      }
-    },
-    "brand_story": {
-      "type": "brand-story",
-      "blocks": {
-        "benefit_1": {
-          "type": "benefit",
-          "settings": {
-            "icon": "quality",
-            "title": "Qualidade premium",
-            "text": "Tecidos de alta gramatura"
-          }
-        },
-        "benefit_2": {
-          "type": "benefit",
-          "settings": {
-            "icon": "shipping",
-            "title": "Envio rápido",
-            "text": "Em até 24h"
-          }
-        },
-        "benefit_3": {
-          "type": "benefit",
-          "settings": {
-            "icon": "secure",
-            "title": "Compra segura",
-            "text": "Seus dados protegidos"
-          }
-        },
-        "benefit_4": {
-          "type": "benefit",
-          "settings": {
-            "icon": "support",
-            "title": "Atendimento especializado",
-            "text": "Suporte via WhatsApp"
-          }
-        }
-      },
-      "block_order": [
-        "benefit_1",
-        "benefit_2",
-        "benefit_3",
-        "benefit_4"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/ChatGPT_Image_21_de_set._de_2026_16_30_25.png",
-        "image_position": "left",
-        "image_height": "full",
-        "eyebrow": "SOBRE A MARCA",
-        "heading": "Conquer or Die",
-        "text": "<p>Conquer or Die é streetwear para quem encara cada dia como uma conquista: tecido encorpado, corte oversized e acabamento que aguenta o ritmo.</p>",
-        "button_label": "Conheça a marca",
-        "button_link": "shopify://pages/sobre-nos"
+        "reels_lado": "esquerda"
       }
     },
     "campaign": {
@@ -318,54 +307,13 @@
         "desktop_text_alignment": "left",
         "mobile_content_position": "bottom",
         "mobile_text_alignment": "left",
+        "show_product": true,
+        "product": "",
+        "product_label": "Peça da campanha",
         "show_countdown": false,
         "countdown_label": "",
         "countdown_date": "",
-        "countdown_time": "00:00",
-        "show_product": true,
-        "product_label": "Peça da campanha"
-      }
-    },
-    "manifesto": {
-      "type": "manifesto",
-      "blocks": {
-        "pilar_1": {
-          "type": "pilar",
-          "settings": {
-            "title": "Tecidos de alta gramatura",
-            "text": "Malha encorpada, que mantém o caimento lavagem após lavagem."
-          }
-        },
-        "pilar_2": {
-          "type": "pilar",
-          "settings": {
-            "title": "Modelagem oversized",
-            "text": "Ombro caído e comprimento estudado para o caimento streetwear."
-          }
-        },
-        "pilar_3": {
-          "type": "pilar",
-          "settings": {
-            "title": "Envio em até 24h",
-            "text": "Pedido confirmado, pedido despachado — sem espera."
-          }
-        }
-      },
-      "block_order": [
-        "pilar_1",
-        "pilar_2",
-        "pilar_3"
-      ],
-      "settings": {
-        "scheme": "dark",
-        "eyebrow": "A marca",
-        "heading": "Feito para quem não aceita o meio-termo.",
-        "text": "<p>Streetwear de alta gramatura, modelagem oversized e acabamento pensado para durar. Para quem veste aquilo em que acredita.</p>",
-        "button_label": "Comprar a coleção",
-        "button_link": "shopify://collections/all",
-        "link_label": "Nossa história",
-        "link_url": "shopify://pages/sobre-nos",
-        "image_position": "left"
+        "countdown_time": "00:00"
       }
     }
   },
@@ -376,7 +324,6 @@
     "latest_drop",
     "manifesto",
     "collections",
-    "brand_story",
     "instagram",
     "campaign"
   ]
