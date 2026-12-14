@@ -948,7 +948,7 @@
         transform var(--dur-normal) var(--ease-out);
     }
     .pdp__dot[aria-current='true'] {
-      background-color: var(--color-accent);
+      background-color: var(--color-text-primary);
       transform: scale(1.5);
     }
 
@@ -1077,5 +1077,64 @@
     .pdp-story__grid--left { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .pdp-story__copy { padding: var(--space-lg) var(--page-gutter); max-width: none; }
     .pdp-story__media { aspect-ratio: 4 / 5; }
+  }
+
+  /* ==========================================================
+     GALERIA — tamanho que vende
+     ==========================================================
+     A foto de capa ocupava a coluna inteira em 4:5: cerca de 980px
+     de altura no desktop, maior que a tela. A pessoa via um recorte
+     do tecido, não a peça, e tinha de rolar para achar a segunda foto.
+
+     Agora todas as fotos entram na grade de duas colunas, no mesmo
+     recorte 3:4: a primeira tela mostra a peça inteira duas vezes
+     (frente e costas / no corpo e solta) ao lado do botão de compra.
+     A coluna de fotos também ficou um pouco mais estreita, para o
+     painel de compra respirar. Com número ímpar de fotos, a última
+     fecha a grade em largura total e recorte baixo (foto de detalhe). */
+  @media screen and (min-width: 1001px) {
+    .pdp[data-desktop-layout='gallery_wide'] .pdp__grid {
+      grid-template-columns: minmax(0, 1.12fr) minmax(380px, 0.88fr);
+    }
+    .pdp[data-gallery-style='editorial'] .product__media-item:first-child:nth-last-child(odd) {
+      grid-column: auto;
+      aspect-ratio: 3 / 4;
+    }
+    .pdp[data-gallery-style='editorial']:not([data-media-count='1']) .product__media-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      aspect-ratio: 3 / 2;
+    }
+    /* contain, não cover: recortar a peça em paisagem cortaria gola
+       ou barra. A foto inteira fica centrada sobre o fundo neutro. */
+    .pdp[data-gallery-style='editorial']:not([data-media-count='1']) .product__media-item:last-child:nth-child(odd) img {
+      object-fit: contain;
+    }
+    .pdp[data-gallery-style='editorial'][data-media-count='1'] .product__media-list {
+      max-width: 640px;
+    }
+    .pdp[data-gallery-style='editorial'] .product__media-item { cursor: zoom-in; }
+    .pdp[data-gallery-style='editorial'] .product__media-item img {
+      transition: transform 600ms var(--ease-out);
+    }
+    .pdp[data-gallery-style='editorial'] .product__media-item:hover img { transform: scale(1.03); }
+  }
+  @media screen and (min-width: 1001px) and (prefers-reduced-motion: reduce) {
+    .pdp[data-gallery-style='editorial'] .product__media-item:hover img { transform: none; }
+  }
+
+  /* Celular: cada foto ocupa 86% da tela e a próxima aparece na
+     borda. Sem essa ponta, nada indica que há mais fotos — os pontos
+     são pequenos demais para serem lidos como "deslize". O recorte
+     4:5 (em vez de 3:4) devolve ~70px: o preço aparece sem rolar. */
+  @media screen and (max-width: 1000px) {
+    .pdp__media:not(.pdp__media--unica) .product__media-list {
+      grid-auto-columns: 86%;
+      gap: 4px;
+      scroll-padding-inline: 0;
+    }
+    .pdp__media:not(.pdp__media--unica) .product__media-item { aspect-ratio: 4 / 5; }
+  }
+  @media screen and (min-width: 750px) and (max-width: 1000px) {
+    .pdp__media:not(.pdp__media--unica) .product__media-list { grid-auto-columns: 48%; }
   }
 </style>
