@@ -207,7 +207,7 @@
       "caption": "Itens do carrinho",
       "remove_title": "Remover {{ title }}",
       "note": "Observações do pedido",
-      "checkout": "Checkout",
+      "checkout": "Finalizar compra",
       "empty": "Seu carrinho está vazio",
       "cart_error": "Não foi possível atualizar seu carrinho. Tente novamente.",
       "cart_quantity_error_html": "Você pode adicionar no máximo {{ quantity }} deste item ao carrinho.",
@@ -239,7 +239,12 @@
       "decrease": "Diminuir a quantidade de {{ title }}",
       "increase": "Aumentar a quantidade de {{ title }}",
       "bump_title": "Complete o look",
-      "empty_text": "Ainda não encontrou o que procura? Comece pelas coleções."
+      "empty_text": "Ainda não encontrou o que procura? Comece pelas coleções.",
+      "summary": "Resumo do pedido",
+      "savings": "Você economiza",
+      "add_note": "Adicionar observação ao pedido",
+      "total": "Total",
+      "item_total": "Total do item"
     },
     "footer": {
       "payment": "Formas de pagamento",

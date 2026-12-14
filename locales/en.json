@@ -239,7 +239,12 @@
       "decrease": "Decrease quantity of {{ title }}",
       "increase": "Increase quantity of {{ title }}",
       "bump_title": "Complete the look",
-      "empty_text": "Haven't found it yet? Start with the collections."
+      "empty_text": "Haven't found it yet? Start with the collections.",
+      "summary": "Order summary",
+      "savings": "You save",
+      "add_note": "Add an order note",
+      "total": "Total",
+      "item_total": "Item total"
     },
     "footer": {
       "payment": "Payment methods",
