@@ -45,13 +45,6 @@
     <meta name="theme-color" content="{{ settings.color_dark_background | default: '#0D0D0D' }}">
     <link rel="canonical" href="{{ canonical_url }}">
 
-    {%- comment -%}
-      A CDN da Shopify serve fontes, imagens e os assets do tema. O
-      preconnect abre a conexao (DNS + TCP + TLS) em paralelo com o
-      parse do HTML, em vez de so quando o primeiro arquivo e pedido.
-      No 4G isso corta algumas centenas de ms do primeiro render.
-    {%- endcomment -%}
-    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.shopify.com">
 
     {%- if settings.favicon != blank -%}

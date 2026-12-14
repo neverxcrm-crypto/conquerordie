@@ -1,6 +1,6 @@
 {%- comment -%}
   ============================================================
-  INSTAGRAM — Reels Destacado (Autoplay Mudo) + Grid Assimétrica
+  INSTAGRAM — Reels opcional + grade de publicações
   ============================================================
 {%- endcomment -%}
 
@@ -22,7 +22,7 @@
 -%}
 
 <div
-  class="insta page-width{% if tem_reels %} insta--com-reels{% endif %} insta--reels-{{ section.settings.reels_lado }}"
+  class="insta page-width{% if tem_reels %} insta--com-reels{% endif %} insta--reels-{{ section.settings.reels_lado }} insta--posts-{{ posts.size }}"
   data-section-id="{{ section.id }}"
 >
   {%- if section.settings.heading != blank or arroba != blank -%}
@@ -55,18 +55,18 @@
       <div class="insta__reels-container">
         <div class="insta__reels">
           {%- if video_shopify != blank -%}
-            <!-- AQUI ESTÁ A MÁGICA: autoplay, muted, playsinline e loop juntos -->
+            <!-- O autoplay é opcional; por padrão, o vídeo só carrega ao ser iniciado. -->
             <video
               class="insta__video"
               data-insta-video
               {% if video_shopify.preview_image %}
                 poster="{{ video_shopify.preview_image | image_url: width: 720 }}"
               {% endif %}
-              autoplay
+              {% if section.settings.video_autoplay %}autoplay{% endif %}
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="{% if section.settings.video_autoplay %}metadata{% else %}none{% endif %}"
               aria-label="{{ section.settings.video_descricao | default: 'Vídeo da marca no Instagram' | escape }}"
             >
               {%- for fonte in video_shopify.sources -%}
@@ -402,6 +402,11 @@
       height: 100%; 
       min-height: 200px; 
     }
+
+    .insta--posts-3 .insta__grade {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto;
+    }
   }
 
   .insta__post-overlay {
@@ -528,12 +533,8 @@
         video.addEventListener('pause', function () { marcar(false); });
         video.addEventListener('play', function () { marcar(true); });
         
-        // Sincroniza o botão na inicialização dependendo se o autoplay funcionou ou não
-        if(video.paused && menosMovimento) {
-          marcar(false);
-        } else {
-          marcar(true);
-        }
+        if (menosMovimento && !video.paused) video.pause();
+        marcar(!video.paused);
       }
     }
 
@@ -595,7 +596,14 @@
       "type": "video",
       "id": "video",
       "label": "Vídeo (enviado para a Shopify)",
-      "info": "Formato vertical 9:16. Toca sozinho, sem som e em loop."
+      "info": "Formato vertical 9:16. O autoplay pode ser controlado abaixo."
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "Reproduzir vídeo automaticamente",
+      "default": false,
+      "info": "Desative para carregar o vídeo apenas quando a pessoa iniciar a reprodução."
     },
     {
       "type": "checkbox",

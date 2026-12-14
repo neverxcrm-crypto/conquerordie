@@ -37,12 +37,12 @@
             "overlay_color": "#000000",
             "overlay_opacity": 0,
             "text_alignment": "left",
-            "eyebrow": "new colletiction",
+            "eyebrow": "CONQUER OR DIE",
             "heading": "Oversized",
-            "subheading": "A nova coleção da Conquer or Die está chegando",
-            "text": "<p>Camisetas oversized modelo 21.1</p>",
-            "button_label": "Ver coleção",
-            "button_link": ""
+            "subheading": "Conheça os modelos disponíveis.",
+            "text": "",
+            "button_label": "Comprar agora",
+            "button_link": "shopify://collections/all"
           }
         },
         "slide_1": {
@@ -53,11 +53,11 @@
             "overlay_color": "#000000",
             "overlay_opacity": 0,
             "text_alignment": "left",
-            "eyebrow": "Streetwear dark",
+            "eyebrow": "STREETWEAR",
             "heading": "Conquer\nor Die",
-            "subheading": "Descubra o novo padrão",
-            "text": "<p>Mais que roupas, uma mentalidade.</p><p>Conquiste o que é seu.</p>",
-            "button_label": "Comprar agora",
+            "subheading": "Peças da marca para o dia a dia.",
+            "text": "",
+            "button_label": "Ver produtos",
             "button_link": "shopify://collections/all"
           }
         }
@@ -67,11 +67,11 @@
         "slide_1"
       ],
       "settings": {
-        "height": "tall",
+        "height": "short",
         "content_position": "centro",
-        "autoplay": true,
+        "autoplay": false,
         "autoplay_speed": 6,
-        "show_arrows": true,
+        "show_arrows": false,
         "show_dots": true
       }
     },
@@ -105,47 +105,39 @@
             "text": "ENVIAMOS PARA TODO O BRASIL",
             "link": ""
           }
-        },
-        "announcement_B4YpTx": {
-          "type": "announcement",
-          "settings": {
-            "text": "FRETE GRÁTIS ACIMA DE R$585!",
-            "link": ""
-          }
         }
       },
       "block_order": [
         "announcement_GmLeGb",
         "announcement_GxLLNk",
         "announcement_DTPTkM",
-        "announcement_KXEyXH",
-        "announcement_B4YpTx"
+        "announcement_KXEyXH"
       ],
       "name": "Marquee Pós-Hero",
       "settings": {
         "speed": 60,
         "item_gap": 40,
-        "enable_gold_effect": true,
-        "enable_italic": true,
-        "font_size": 13,
-        "font_weight": "700",
+        "enable_gold_effect": false,
+        "enable_italic": false,
+        "font_size": 12,
+        "font_weight": "600",
         "text_transform": "uppercase",
-        "letter_spacing": 1.4,
-        "show_arrow": true,
+        "letter_spacing": 0.8,
+        "show_arrow": false,
         "separator_symbol": "circle_outline",
         "separator_custom": "•",
         "bg_color": "#000000",
         "text_color": "#ffffff",
         "separator_color": "#ffffff",
         "border_color": "#ffffff26",
-        "padding_vertical": 12
+        "padding_vertical": 10
       }
     },
     "latest_drop": {
       "type": "featured-collection",
       "settings": {
-        "eyebrow": "Últimos lançamentos",
-        "heading": "Produtos mais procurados",
+        "eyebrow": "CONQUER OR DIE",
+        "heading": "Produtos em destaque",
         "collection": "itens",
         "products_to_show": 4,
         "columns_desktop": 4,
@@ -199,14 +191,14 @@
         "collection_4"
       ],
       "settings": {
-        "eyebrow": "Explore",
-        "heading": "Escolha\nseu lado",
-        "text": "Diferentes estilos. A mesma mentalidade.",
-        "button_label": "Ver coleções",
+        "eyebrow": "COLEÇÃO",
+        "heading": "Explore as coleções",
+        "text": "Encontre as peças da Conquer or Die.",
+        "button_label": "Ver todas as coleções",
         "button_link": "",
-        "panel_height": 600,
-        "card_cta": "Explorar",
-        "show_count": true,
+        "panel_height": 520,
+        "card_cta": "Ver coleção",
+        "show_count": false,
         "count_label": "peças"
       }
     },
@@ -236,29 +228,12 @@
             "link": "",
             "alt": ""
           }
-        },
-        "post_r8qXiN": {
-          "type": "post",
-          "settings": {
-            "imagem": "shopify://shop_images/SaveClip.App_858088216_18098641706541549_4333021364575912422_n.jpg",
-            "link": "",
-            "alt": ""
-          }
-        },
-        "post_xQPCw4": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "alt": ""
-          }
         }
       },
       "block_order": [
         "post_re9hpb",
         "post_FXpwGt",
-        "post_nwgCU7",
-        "post_r8qXiN",
-        "post_xQPCw4"
+        "post_nwgCU7"
       ],
       "settings": {
         "eyebrow": "Comunidade",
@@ -270,7 +245,8 @@
         "show_audio_button": true,
         "video_url": "",
         "video_descricao": "",
-        "reels_lado": "esquerda"
+        "reels_lado": "esquerda",
+        "video_autoplay": false
       }
     },
     "brand_story": {
@@ -319,10 +295,10 @@
         "image": "shopify://shop_images/ChatGPT_Image_21_de_set._de_2026_16_30_25.png",
         "image_position": "left",
         "image_height": "full",
-        "eyebrow": "The Brand",
+        "eyebrow": "SOBRE A MARCA",
         "heading": "Conquer or Die",
-        "text": "<p>Não somos apenas uma marca de roupas. Somos um movimento. Uma mentalidade para aqueles que se recusam a ser comuns.</p><p>Conquiste. Evolua. Supere.</p>",
-        "button_label": "Sobre nós",
+        "text": "<p>Uma marca de roupas streetwear. Conheça as peças e a história da Conquer or Die.</p>",
+        "button_label": "Conheça a marca",
         "button_link": "shopify://pages/sobre-nos"
       }
     },
@@ -333,18 +309,18 @@
         "image_mobile": "shopify://shop_images/ChatGPT_Image_23_de_set._de_2026_16_57_37.png",
         "overlay_color": "#000000",
         "overlay_opacity": 30,
-        "eyebrow": "— New Drop",
-        "heading": "The Street Calls",
-        "text": "O próximo capítulo está chegando.",
-        "button_label": "Ver na pré venda",
-        "button_link": "",
+        "eyebrow": "CONQUER OR DIE",
+        "heading": "Conheça a coleção",
+        "text": "Explore os produtos disponíveis na loja.",
+        "button_label": "Ver produtos",
+        "button_link": "shopify://collections/all",
         "desktop_content_position": "middle",
         "desktop_text_alignment": "left",
         "mobile_content_position": "bottom",
         "mobile_text_alignment": "left",
-        "show_countdown": true,
-        "countdown_label": "Em breve",
-        "countdown_date": "01/10/2026",
+        "show_countdown": false,
+        "countdown_label": "",
+        "countdown_date": "",
         "countdown_time": "00:00"
       }
     }
@@ -355,8 +331,8 @@
     "marquee_below_hero_M8HkFV",
     "latest_drop",
     "collections",
-    "instagram",
     "brand_story",
+    "instagram",
     "campaign"
   ]
 }
