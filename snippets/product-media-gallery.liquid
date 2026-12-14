@@ -605,18 +605,6 @@
      de ouro de 24px antes do rotulo (ver base.css). A PDP tinha so
      o texto dourado, sem o fio — perdia a assinatura que liga a
      pagina de produto ao resto do site. */
-  .pdp__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .pdp__eyebrow::before {
-    content: '';
-    width: 24px;
-    height: 1px;
-    background-color: currentColor;
-    opacity: 0.7;
-  }
 
   /* ==========================================================
      ROTULO DA OPCAO — label em caixa alta, VALOR em caixa normal
@@ -986,5 +974,108 @@
     .product__swatch,
     .pdp__thumb { transition-duration: 0.01ms; }
     .pdp__estoque-ponto { animation: none; }
+  }
+
+  /* ==========================================================
+     ACABAMENTO — coluna de compra
+     ==========================================================
+     Menos ornamento, mais hierarquia: o dourado sai dos rótulos e
+     fica só onde há dinheiro em jogo (promoção). Rótulos em cinza,
+     título sóbrio, tamanhos numa grade regular e o botão de compra
+     na mesma linha da quantidade. */
+  .pdp__eyebrow {
+    justify-self: start;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  a.pdp__eyebrow:hover { color: var(--color-text-primary); }
+  .product__title {
+    font-size: clamp(1.75rem, 2.3vw, 2.375rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .pdp .product__price .price { font-size: var(--f5); }
+
+  .product__option-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: 6px;
+  }
+  .product__option-values:has(.product__swatch--cor) { display: flex; }
+  .product__swatch:not(.product__swatch--cor) {
+    min-height: 48px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .product__swatch:not(.product__swatch--cor):hover { box-shadow: inset 0 0 0 1px var(--color-text-primary); }
+  .product__swatch:not(.product__swatch--cor).is-selected {
+    color: var(--color-background);
+    background-color: var(--color-text-primary);
+    box-shadow: inset 0 0 0 1px var(--color-text-primary);
+  }
+  .product__swatch--cor.is-selected {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-text-primary);
+  }
+
+  .pdp__compra {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+  }
+  .pdp__compra:not(:has(.product__quantity)) { grid-template-columns: minmax(0, 1fr); }
+  .pdp__compra .product__quantity { display: block; }
+  .pdp__compra .quantity-selector {
+    height: 100%;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  }
+  .pdp__compra .quantity__button { width: 40px; height: 56px; display: inline-flex; align-items: center; justify-content: center; }
+  .pdp__compra .quantity__button svg { width: 14px; height: 14px; }
+  .pdp__compra .quantity__input { width: 36px; height: 56px; }
+  .pdp__compra .product__add-to-cart { min-height: 56px; border-radius: 2px; white-space: nowrap; }
+  @media screen and (max-width: 480px) {
+    .pdp__compra .product__add-to-cart { padding-inline: 12px; font-size: var(--f1); letter-spacing: 0.06em; }
+  }
+  .product__buy-buttons .shopify-payment-button__button--unbranded { min-height: 50px; border-radius: 2px; }
+
+  .pdp__trust svg { color: var(--color-text-secondary); }
+  .pdp__trust { color: var(--color-text-secondary); }
+
+  /* ==========================================================
+     DETALHES DA PEÇA — faixa editorial
+     ==========================================================
+     Antes: texto solto à esquerda e uma foto pequena centralizada
+     num mar de fundo. Agora a faixa tem fundo próprio, a foto ocupa
+     a coluna inteira e o texto fica centrado verticalmente ao lado. */
+  .pdp-story {
+    padding-top: 0;
+    border-top: 0;
+    background-color: var(--color-surface);
+  }
+  .pdp-story__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+  }
+  .pdp-story__grid--left { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pdp-story__copy {
+    align-self: center;
+    max-width: 52ch;
+    padding: clamp(32px, 6vw, 96px);
+  }
+  .pdp-story__eyebrow { color: var(--color-text-muted); }
+  .pdp-story__title { font-size: clamp(1.75rem, 2.8vw, 2.75rem); line-height: 1.08; }
+  .pdp-story__description { font-size: var(--f2); line-height: 1.7; }
+  .pdp-story__description ul { padding-left: 1.1em; }
+  .pdp-story__media { max-width: none; aspect-ratio: 4 / 5; }
+  .pdp-story__media img { width: 100%; height: 100%; object-fit: cover; }
+  @media screen and (max-width: 1000px) {
+    .pdp-story__grid,
+    .pdp-story__grid--left { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .pdp-story__copy { padding: var(--space-lg) var(--page-gutter); max-width: none; }
+    .pdp-story__media { aspect-ratio: 4 / 5; }
   }
 </style>

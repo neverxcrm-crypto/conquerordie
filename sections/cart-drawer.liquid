@@ -785,7 +785,7 @@
     font-size: var(--f0);
     color: var(--color-text-muted);
   }
-  .cart-drawer__trust li::before { content: '✓ '; color: var(--color-accent-readable); }
+  .cart-drawer__trust li + li::before { content: '·'; margin-right: 16px; color: var(--color-text-muted); }
 
   /* ---- Vazio ---- */
   .cart-drawer__empty {

@@ -1,0 +1,43 @@
+{%- comment -%}
+  Seletor de quantidade da PDP. Renderizado na mesma linha do botão
+  "Adicionar ao carrinho" (bloco buy_buttons) quando a seção tem um
+  bloco de quantidade; o bloco em si não desenha nada sozinho.
+
+  Parâmetros: product, current_variant, section_id, controla_estoque
+{%- endcomment -%}
+<div class="product__quantity">
+  <label class="field__label visually-hidden" for="Quantity-{{ section_id }}">
+    {{ 'products.product.quantity.label' | t }}
+  </label>
+  <div class="quantity-selector">
+    <button type="button" class="quantity__button" name="minus" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}">{% render 'icon', name: 'minus' %}</button>
+    {%- comment -%}
+      max vem do estoque REAL quando a loja controla
+      estoque e não permite venda a descoberto. Sem
+      ele, dava para pedir 10 de uma peça com 2 em
+      estoque: o formulário aceitava, o Shopify
+      recusava no add e a pessoa levava um erro sem
+      entender de onde veio. data-max leva o mesmo
+      valor para o JS, que troca o teto ao mudar de
+      variante.
+    {%- endcomment -%}
+    {%- liquid
+      assign qtd_max = blank
+      if controla_estoque
+        assign qtd_max = current_variant.inventory_quantity
+      endif
+    -%}
+    <input
+      class="quantity__input"
+      type="number"
+      name="quantity"
+      id="Quantity-{{ section_id }}"
+      min="1"
+      {% if qtd_max != blank %}max="{{ qtd_max }}" data-max="{{ qtd_max }}"{% endif %}
+      value="1"
+      inputmode="numeric"
+      aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
+    >
+    <button type="button" class="quantity__button" name="plus" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+  </div>
+</div>

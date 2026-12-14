@@ -510,16 +510,11 @@ textarea.field__input[disabled] {
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-accent-readable);
+  color: var(--color-text-secondary);
 }
-/* Fio de ouro antes do label — detalhe de acabamento, 1px */
-.eyebrow::before {
-  content: '';
-  width: 24px;
-  height: 1px;
-  background-color: currentColor;
-  opacity: 0.7;
-}
+/* Rótulo sóbrio: sem fio dourado nem cor de destaque. O dourado fica
+   reservado para preço, promoção e o botão de compra — quando tudo é
+   dourado, nada é. */
 
 /* Link com seta — CTA discreto, a seta e quem se move no hover */
 .arrow-link {
@@ -1017,7 +1012,7 @@ textarea.field__input[disabled] {
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
   font-variant-numeric: tabular-nums;
-  color: var(--color-accent-readable);
+  color: rgba(255, 255, 255, 0.6);
 }
 /* Nome na vertical, lido de baixo para cima */
 .collection-panel__label {
@@ -1211,9 +1206,9 @@ textarea.field__input[disabled] {
   .collection-panel:focus-visible .collection-panel__label { letter-spacing: 0.28em; }
   .collection-panel:hover .collection-panel__arrow,
   .collection-panel:focus-visible .collection-panel__arrow {
-    color: var(--color-text-on-accent);
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
+    color: #0a0a0a;
+    background-color: #fff;
+    border-color: #fff;
     transform: rotate(-45deg);
   }
 }

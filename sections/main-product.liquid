@@ -257,7 +257,7 @@
 
               {%- when 'eyebrow' -%}
                 {%- if colecao_origem != blank -%}
-                  <p class="pdp__eyebrow" {{ block.shopify_attributes }}>{{ colecao_origem.title | escape }}</p>
+                  <a href="{{ colecao_origem.url }}" class="pdp__eyebrow" {{ block.shopify_attributes }}>{{ colecao_origem.title | escape }}</a>
                 {%- endif -%}
 
               {%- when 'vendor' -%}
@@ -487,42 +487,12 @@
                 {%- endunless -%}
 
               {%- when 'quantity' -%}
-                <div class="product__quantity" {{ block.shopify_attributes }}>
-                  <label class="field__label" for="Quantity-{{ section.id }}">
-                    {{ 'products.product.quantity.label' | t }}
-                  </label>
-                  <div class="quantity-selector">
-                    <button type="button" class="quantity__button" name="minus" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}">&minus;</button>
-                    {%- comment -%}
-                      max vem do estoque REAL quando a loja controla
-                      estoque e não permite venda a descoberto. Sem
-                      ele, dava para pedir 10 de uma peça com 2 em
-                      estoque: o formulário aceitava, o Shopify
-                      recusava no add e a pessoa levava um erro sem
-                      entender de onde veio. data-max leva o mesmo
-                      valor para o JS, que troca o teto ao mudar de
-                      variante.
-                    {%- endcomment -%}
-                    {%- liquid
-                      assign qtd_max = blank
-                      if controla_estoque
-                        assign qtd_max = current_variant.inventory_quantity
-                      endif
-                    -%}
-                    <input
-                      class="quantity__input"
-                      type="number"
-                      name="quantity"
-                      id="Quantity-{{ section.id }}"
-                      min="1"
-                      {% if qtd_max != blank %}max="{{ qtd_max }}" data-max="{{ qtd_max }}"{% endif %}
-                      value="1"
-                      inputmode="numeric"
-                      aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
-                    >
-                    <button type="button" class="quantity__button" name="plus" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title | escape }}">&plus;</button>
-                  </div>
-                </div>
+                {%- comment -%}
+                  Desenhado dentro do bloco buy_buttons, na mesma linha do
+                  botão de compra (snippets/pdp-quantity). Quantidade e
+                  botão lado a lado é o padrão das grandes lojas: uma
+                  linha a menos entre o tamanho e a decisão.
+                {%- endcomment -%}
 
               {%- when 'buy_buttons' -%}
                 {%- comment -%}
@@ -549,21 +519,27 @@
                   </span>
                 </p>
 
+                {%- assign blocos_qtd = section.blocks | where: 'type', 'quantity' -%}
                 <div class="product__buy-buttons" {{ block.shopify_attributes }}>
-                  <button
-                    type="submit"
-                    name="add"
-                    class="button product__add-to-cart"
-                    {% if current_variant.available == false %}disabled{% endif %}
-                  >
-                    <span>
-                      {%- if current_variant.available -%}
-                        {{ 'products.product.add_to_cart' | t }}
-                      {%- else -%}
-                        {{ 'products.product.sold_out' | t }}
-                      {%- endif -%}
-                    </span>
-                  </button>
+                  <div class="pdp__compra">
+                    {%- if blocos_qtd.size > 0 -%}
+                      {% render 'pdp-quantity', product: product, current_variant: current_variant, section_id: section.id, controla_estoque: controla_estoque %}
+                    {%- endif -%}
+                    <button
+                      type="submit"
+                      name="add"
+                      class="button product__add-to-cart"
+                      {% if current_variant.available == false %}disabled{% endif %}
+                    >
+                      <span>
+                        {%- if current_variant.available -%}
+                          {{ 'products.product.add_to_cart' | t }}
+                        {%- else -%}
+                          {{ 'products.product.sold_out' | t }}
+                        {%- endif -%}
+                      </span>
+                    </button>
+                  </div>
                   {%- if block.settings.show_dynamic_checkout -%}
                     {{ form | payment_button }}
                   {%- endif -%}
