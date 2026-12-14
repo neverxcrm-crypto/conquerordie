@@ -358,13 +358,14 @@
       ],
       "settings": {
         "scheme": "dark",
-        "eyebrow": "Manifesto",
-        "heading": "Feito para quem <em>não aceita</em> o meio-termo.",
+        "eyebrow": "A marca",
+        "heading": "Feito para quem não aceita o meio-termo.",
         "text": "<p>Streetwear de alta gramatura, modelagem oversized e acabamento pensado para durar. Para quem veste aquilo em que acredita.</p>",
         "button_label": "Comprar a coleção",
         "button_link": "shopify://collections/all",
         "link_label": "Nossa história",
-        "link_url": "shopify://pages/sobre-nos"
+        "link_url": "shopify://pages/sobre-nos",
+        "image_position": "left"
       }
     }
   },
