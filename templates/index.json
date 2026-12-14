@@ -71,7 +71,7 @@
         "content_position": "centro",
         "autoplay": false,
         "autoplay_speed": 6,
-        "show_arrows": false,
+        "show_arrows": true,
         "show_dots": true
       }
     },

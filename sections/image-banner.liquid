@@ -52,7 +52,10 @@
           {%- when 'button' -%}
             <div class="image-banner__buttons" data-reveal {{ block.shopify_attributes }}>
               {%- if block.settings.button_label != blank -%}
-                <a href="{{ block.settings.button_link | default: '#' }}" class="button">{{ block.settings.button_label | escape }}</a>
+                <a href="{{ block.settings.button_link | default: '#' }}" class="button button--primary-outline">
+                  <span>{{ block.settings.button_label | escape }}</span>
+                  {% render 'icon', name: 'arrow-right' %}
+                </a>
               {%- endif -%}
               {%- if block.settings.button_label_2 != blank -%}
                 <a href="{{ block.settings.button_link_2 | default: '#' }}" class="button button--secondary">{{ block.settings.button_label_2 | escape }}</a>
