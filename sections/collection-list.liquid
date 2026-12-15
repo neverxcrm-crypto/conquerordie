@@ -1,404 +1,193 @@
 {%- comment -%}
   ============================================================
-  COLLECTION LIST — "Escolha seu lado"
+  COLLECTION LIST — compre por categoria
   ============================================================
+  Grade de categorias com foto e nome embaixo. É a segunda coisa
+  que as lojas de moda grandes mostram na home: a pesquisa da
+  Baymard mostra que quem chega precisa entender rápido a amplitude
+  do catálogo e ter atalho direto para o tipo de peça.
 
-  O QUE FAZ:
-  Galeria editorial de coleções curadas pelo lojista. Cada coleção é
-  um painel retrato com a foto inteira e uma FAIXA LATERAL de vidro
-  escuro onde o nome da coleção corre na vertical (lido de baixo
-  para cima, como etiqueta de arara). É o momento de IDENTIFICAÇÃO
-  da narrativa da home.
+  Desktop: até 4 por linha (com 5 ou 6, a grade passa a 3 colunas).
+  Celular: trilho horizontal, com a próxima categoria aparecendo na
+  borda para indicar que há mais.
 
-  ONDE É USADA:
-  Home (templates/index.json) e qualquer página via preset.
-
-  PAINEL:
-  snippets/collection-panel.liquid (markup) + base.css "Collection
-  panel" (estilo). Aqui fica só o layout em volta: intro, acordeão,
-  trilho mobile, entrada e progresso.
+  Um bloco sem coleção e sem título não aparece na loja (só no
+  editor), para não ir ao ar um "Nome da sua coleção".
 {%- endcomment -%}
 
 {%- liquid
-  assign has_intro = false
-  if section.settings.heading != blank or section.settings.text != blank
-    assign has_intro = true
+  assign visiveis = 0
+  for block in section.blocks
+    if block.settings.collection != blank or block.settings.title != blank or request.design_mode
+      assign visiveis = visiveis | plus: 1
+    endif
+  endfor
+  assign colunas = visiveis | at_most: 4
+  if visiveis > 4
+    assign colunas = 3
   endif
-  assign total = section.blocks.size
-  assign total_label = total | prepend: '0' | slice: -2, 2
 -%}
 
-<div
-  class="collection-list"
-  data-section-id="{{ section.id }}"
-  style="--cl-count: {{ total | at_least: 1 }}; --cl-height: {{ section.settings.panel_height }}px;"
->
-  <div class="page-width">
-    {%- if has_intro -%}
-      <header class="collection-list__intro" data-reveal-group>
-        <div class="collection-list__intro-main">
-          {%- if section.settings.eyebrow != blank -%}
-            <p class="eyebrow" data-reveal>{{ section.settings.eyebrow | escape }}</p>
-          {%- endif -%}
-          {%- if section.settings.heading != blank -%}
-            {%- assign heading_lines = section.settings.heading | newline_to_br | split: '<br />' -%}
-            <h2 class="collection-list__heading">
-              {%- for line in heading_lines -%}
-                <span class="collection-list__line" data-reveal="mask">
-                  <span class="collection-list__line-inner reveal-mask__inner">{{ line | strip }}</span>
-                </span>
-              {%- endfor -%}
-            </h2>
-          {%- endif -%}
-        </div>
-        <div class="collection-list__intro-aside" data-reveal>
-          {%- if section.settings.text != blank -%}
-            <p class="collection-list__text">{{ section.settings.text | escape }}</p>
-          {%- endif -%}
-          {%- if section.settings.button_label != blank -%}
-            <a href="{{ section.settings.button_link | default: routes.collections_url }}" class="arrow-link collection-list__cta">
-              {{ section.settings.button_label | escape }}
-              {% render 'icon', name: 'arrow-right' %}
-            </a>
-          {%- endif -%}
-        </div>
-      </header>
-    {%- endif -%}
-
-    <ul class="collection-list__rail" role="list" data-collection-rail>
-      {%- for block in section.blocks -%}
-        {%- assign collection_obj = block.settings.collection -%}
-        {%- assign card_image = block.settings.image | default: collection_obj.featured_image -%}
-        {%- assign card_title = block.settings.title | default: collection_obj.title -%}
-
-        <li class="collection-list__item is-revealed" data-reveal data-collection-item {{ block.shopify_attributes }}>
-          {%- render 'collection-panel',
-            collection: collection_obj,
-            image: card_image,
-            title: card_title,
-            text: block.settings.text,
-            index: forloop.index,
-            cta: section.settings.card_cta,
-            show_count: section.settings.show_count,
-            count_label: section.settings.count_label,
-            sizes: '(min-width: 1001px) 40vw, (min-width: 601px) 50vw, 80vw',
-            parallax: true
-          -%}
-        </li>
-      {%- endfor -%}
-    </ul>
-
-    {%- if total > 1 -%}
-      <div class="collection-list__progress" aria-hidden="true">
-        <span class="collection-list__counter"><span data-collection-current>01</span> / {{ total_label }}</span>
-        <span class="collection-list__bar"><span class="collection-list__bar-fill" data-collection-bar></span></span>
+{%- if visiveis > 0 -%}
+<div class="cat-grid page-width{% if colunas <= 2 %} cat-grid--poucas{% endif %}" style="--cat-cols: {{ colunas | at_least: 1 }};">
+  {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
+    <div class="section-head">
+      <div class="section-head__titles">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="section-head__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="section-head__sub">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
       </div>
-    {%- endif -%}
-  </div>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.collections_url }}" class="section-head__link">
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <ul class="cat-grid__list" role="list">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign col = block.settings.collection
+        assign titulo = block.settings.title | default: col.title
+        assign imagem = block.settings.image | default: col.featured_image
+        assign destino = col.url | default: routes.collections_url
+        if col == blank and block.settings.title == blank
+          if request.design_mode
+            assign titulo = 'Escolha uma coleção'
+          else
+            continue
+          endif
+        endif
+      -%}
+      <li class="cat-grid__item" {{ block.shopify_attributes }}>
+        <a href="{{ destino }}" class="cat-card">
+          <span class="cat-card__media">
+            {%- if imagem != blank -%}
+              {%- assign img_alt = imagem.alt | default: titulo -%}
+              {{
+                imagem
+                | image_url: width: 1000
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '360, 540, 720, 1000',
+                  sizes: '(min-width: 1001px) 25vw, (min-width: 750px) 33vw, 62vw',
+                  class: 'cat-card__image',
+                  alt: img_alt
+              }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'cat-card__image placeholder-svg' }}
+            {%- endif -%}
+          </span>
+          <span class="cat-card__info">
+            <span class="cat-card__title">{{ titulo | escape }}</span>
+            {%- if block.settings.text != blank -%}
+              <span class="cat-card__text">{{ block.settings.text | escape }}</span>
+            {%- elsif section.settings.card_cta != blank -%}
+              <span class="cat-card__cta">{{ section.settings.card_cta | escape }}</span>
+            {%- endif -%}
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
 </div>
+{%- endif -%}
 
 <style>
-  #shopify-section-{{ section.id }} .collection-list {
-    --cl-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --cl-gap: clamp(8px, 0.9vw, 14px);
-    --cl-radius: 4px;
-    padding-top: var(--space-section, 60px);
-    padding-bottom: var(--space-section, 60px);
-    background-color: var(--color-background, #000000);
-    overflow: hidden;
+  .cat-grid {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
   }
-
-  /* ---------- Intro ---------- */
-  #shopify-section-{{ section.id }} .collection-list__intro {
+  .cat-grid__list {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: end;
-    gap: clamp(20px, 4vw, 64px);
-    margin-bottom: clamp(28px, 4vw, 56px);
-  }
-  #shopify-section-{{ section.id }} .collection-list__intro .eyebrow { margin-bottom: 18px; }
-  /* Mesmo título de seção do resto da home (vitrine, marca,
-     Instagram): sans, caixa normal, mesma escala. Era a única seção
-     em serifa caixa-alta e o dobro do tamanho — parecia outra loja. */
-  #shopify-section-{{ section.id }} .collection-list__heading {
-    font-size: clamp(var(--f5), 4vw, var(--f7));
-    font-weight: var(--font-weight-bold, 700);
-    line-height: 0.98;
-    margin: 0;
-    text-wrap: balance;
-  }
-  #shopify-section-{{ section.id }} .collection-list__line {
-    display: block;
-    overflow: hidden;
-    padding-block: 0.06em 0.1em;
-    margin-block: -0.06em -0.1em;
-  }
-  #shopify-section-{{ section.id }} .collection-list__line-inner { display: block; }
-  #shopify-section-{{ section.id }} .collection-list__intro-aside {
-    justify-self: end;
-    max-width: 24rem;
-    display: grid;
-    gap: var(--space-sm);
-    justify-items: start;
-    padding-bottom: 6px;
-  }
-  #shopify-section-{{ section.id }} .collection-list__text {
-    font-size: var(--f2, 0.95rem);
-    color: var(--color-text-secondary, rgba(255, 255, 255, 0.7));
-    margin: 0;
-  }
-  #shopify-section-{{ section.id }} .collection-list__cta { color: var(--color-text-primary, #ffffff); }
-
-  /* ---------- Trilho ---------- */
-  #shopify-section-{{ section.id }} .collection-list__rail {
-    display: flex;
-    gap: var(--cl-gap);
-    list-style: none;
+    grid-template-columns: repeat(var(--cat-cols, 4), minmax(0, 1fr));
+    gap: clamp(8px, 1vw, 16px);
     margin: 0;
     padding: 0;
-    outline: none;
+    list-style: none;
   }
-  #shopify-section-{{ section.id }} .collection-list__item {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
+  .cat-card {
+    display: grid;
+    gap: 14px;
+    color: var(--color-text-primary);
+    text-decoration: none;
   }
-
-  /* ---------- Correção e Garantia de Exibição das Imagens ---------- */
-  #shopify-section-{{ section.id }} .collection-panel {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background-color: #141416;
+  .cat-card__media {
+    display: block;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
-    border-radius: var(--cl-radius);
+    background-color: var(--color-surface);
   }
-
-  #shopify-section-{{ section.id }} .collection-panel__frame {
-    position: absolute;
-    inset: 0;
+  /* Com uma ou duas categorias, o retrato 3:4 em meia tela passava
+     de 880px de altura. Em paisagem a dupla cabe inteira na tela. */
+  .cat-grid--poucas .cat-card__media { aspect-ratio: 4 / 3; }
+  .cat-card__image {
+    display: block;
     width: 100%;
     height: 100%;
-    z-index: 0;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
   }
-
-  #shopify-section-{{ section.id }} .collection-panel__image,
-  #shopify-section-{{ section.id }} .collection-panel img,
-  #shopify-section-{{ section.id }} .collection-panel svg {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
+  .cat-card:hover .cat-card__image { transform: scale(1.035); }
+  .cat-card__info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
   }
-  /* Havia aqui um `filter: brightness(0.95) contrast(1.05)` fixo em
-     TODA foto de painel. Um filtro permanente obriga o navegador a
-     manter cada imagem numa camada propria e a refiltra-la — em ate
-     6 paineis, o tempo todo — para uma correcao de 5% que ninguem
-     percebe por baixo do veu escuro que ja cobre a foto. */
-
-  /* Garante que o sombreamento do painel seja um gradiente suave em vez de preto sólido */
-  #shopify-section-{{ section.id }} .collection-panel__shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.75) 0%,
-      rgba(0, 0, 0, 0.25) 50%,
-      rgba(0, 0, 0, 0) 100%
-    ) !important;
-    opacity: 0.65 !important;
-    pointer-events: none;
-    z-index: 1;
+  .cat-card__title {
+    font-family: var(--font-ui-family);
+    font-size: var(--f2);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
   }
-
-  #shopify-section-{{ section.id }} .collection-list__item:hover .collection-panel__shade {
-    opacity: 0.35 !important;
+  .cat-card__text,
+  .cat-card__cta {
+    font-family: var(--font-ui-family);
+    font-size: var(--f1);
+    color: var(--color-text-muted);
+    white-space: nowrap;
   }
-
-  /* Fallback visual caso nenhuma coleção/imagem esteja selecionada */
-  #shopify-section-{{ section.id }} .collection-panel:not(:has(img)):not(:has(svg)) .collection-panel__frame {
-    background: linear-gradient(135deg, #2a2a32 0%, #101014 100%);
+  .cat-card__cta {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
   }
-
-  /* ---------- Progresso (trilho mobile) ---------- */
-  #shopify-section-{{ section.id }} .collection-list__progress { display: none; }
-
-  /* ==========================================================
-     DESKTOP — acordeão horizontal
-     ========================================================== */
-  @media screen and (min-width: 1001px) {
-    #shopify-section-{{ section.id }} .collection-list__rail {
-      height: min(clamp(420px, 44vw, var(--cl-height, 600px)), calc(100vh - var(--header-height, 80px) - 48px));
-      min-height: 400px;
-    }
-    #shopify-section-{{ section.id }} .collection-list__item {
-      transition: flex-grow 800ms var(--cl-ease);
-    }
-  }
-
-  @media screen and (min-width: 1001px) and (hover: hover) {
-    #shopify-section-{{ section.id }} .collection-list__item:hover,
-    #shopify-section-{{ section.id }} .collection-list__item:focus-within {
-      flex-grow: 1.9;
-    }
-    #shopify-section-{{ section.id }} .collection-list__item:hover .collection-panel__info,
-    #shopify-section-{{ section.id }} .collection-list__item:focus-within .collection-panel__info {
-      transition-delay: 180ms;
-    }
-    #shopify-section-{{ section.id }} .collection-list__rail:hover .collection-list__item:not(:hover) .collection-panel__shade {
-      opacity: 0.75 !important;
-    }
-  }
-
-  /* ==========================================================
-     TABLET / MOBILE — trilho com scroll-snap
-     ========================================================== */
-  @media screen and (max-width: 1000px) {
-    #shopify-section-{{ section.id }} .collection-list__intro {
-      grid-template-columns: 1fr;
-      align-items: start;
-    }
-    #shopify-section-{{ section.id }} .collection-list__intro-aside { justify-self: start; }
-
-    #shopify-section-{{ section.id }} .collection-list__rail {
-      overflow-x: auto;
-      touch-action: pan-x;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--page-gutter, 16px);
-      margin-inline: calc(var(--page-gutter, 16px) * -1);
-      padding-inline: var(--page-gutter, 16px);
-      padding-bottom: 28px;
-      margin-bottom: -28px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    #shopify-section-{{ section.id }} .collection-list__rail::-webkit-scrollbar { display: none; }
-    #shopify-section-{{ section.id }} .collection-list__item {
-      flex: 0 0 clamp(270px, 44vw, 390px);
-      scroll-snap-align: start;
-    }
-    #shopify-section-{{ section.id }} .collection-panel {
-      height: auto;
-      aspect-ratio: 3 / 4;
-      transform-origin: center 60%;
-    }
-    #shopify-section-{{ section.id }} .collection-list__progress {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      margin-top: 24px;
-    }
-    #shopify-section-{{ section.id }} .collection-list__counter {
-      font-family: var(--font-ui-family, inherit);
-      font-size: var(--f0, 0.75rem);
-      font-weight: 500;
-      letter-spacing: var(--tracking-label, 0.05em);
-      color: var(--color-text-muted, rgba(255, 255, 255, 0.5));
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    #shopify-section-{{ section.id }} .collection-list__counter [data-collection-current] { color: var(--color-text-primary, #ffffff); }
-    #shopify-section-{{ section.id }} .collection-list__bar {
-      position: relative;
-      flex: 1;
-      height: 1px;
-      background-color: var(--color-border-strong, rgba(255, 255, 255, 0.2));
-      overflow: hidden;
-    }
-    #shopify-section-{{ section.id }} .collection-list__bar-fill {
-      position: absolute;
-      inset: 0;
-      background-color: var(--color-accent, #C9A24D);
-      transform-origin: left center;
-      transform: scaleX(calc(1 / var(--cl-count, 4)));
-      transition: transform 200ms linear;
-    }
-  }
-
-  @media screen and (max-width: 600px) {
-    #shopify-section-{{ section.id }} .collection-list__item { flex-basis: 78vw; }
-  }
-
-  /* Entrada — Revelação sem bloquear o layout */
-  .js #shopify-section-{{ section.id }} .collection-list__item[data-reveal] {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 round var(--cl-radius)) !important;
-  }
+  .cat-card:hover .cat-card__cta { color: var(--color-text-primary); text-decoration-color: currentColor; }
+  .cat-card:focus-visible { outline: none; }
+  .cat-card:focus-visible .cat-card__media { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 
   @media (prefers-reduced-motion: reduce) {
-    #shopify-section-{{ section.id }} .collection-list__item { transition-duration: 0.01ms !important; }
-    .js #shopify-section-{{ section.id }} .collection-list__item[data-reveal] { clip-path: none !important; }
+    .cat-card:hover .cat-card__image { transform: none; }
+  }
+  @media screen and (min-width: 750px) and (max-width: 1000px) {
+    .cat-grid__list { grid-template-columns: repeat(min(var(--cat-cols, 4), 3), minmax(0, 1fr)); }
+  }
+  @media screen and (max-width: 749px) {
+    .cat-grid__list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 62%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--page-gutter);
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      margin-inline: calc(var(--page-gutter) * -1);
+      padding-inline: var(--page-gutter);
+    }
+    .cat-grid__list::-webkit-scrollbar { display: none; }
+    .cat-grid__item { scroll-snap-align: start; }
+    .cat-grid--poucas .cat-grid__list { grid-auto-columns: calc(50% - 4px); overflow: visible; margin-inline: 0; padding-inline: 0; }
+    .cat-grid--poucas .cat-card__media { aspect-ratio: 3 / 4; }
+    .cat-card__info { flex-direction: column; gap: 2px; }
   }
 </style>
-
-<script>
-  (function () {
-    var raf = window.requestAnimationFrame || function (callback) { return window.setTimeout(callback, 16); };
-    var SECTION_ID = 'shopify-section-{{ section.id }}';
-
-    function init() {
-      var section = document.getElementById(SECTION_ID);
-      if (!section || section.__codCollections) return;
-      section.__codCollections = true;
-
-      var rail = section.querySelector('[data-collection-rail]');
-      if (!rail) return;
-      var items = Array.prototype.slice.call(rail.querySelectorAll('[data-collection-item]'));
-      var bar = section.querySelector('[data-collection-bar]');
-      var current = section.querySelector('[data-collection-current]');
-
-      var trilho = { max: 0, visivel: 1 };
-      function medirTrilho() {
-        var total = Math.max(rail.scrollWidth, 1);
-        trilho.max = rail.scrollWidth - rail.clientWidth;
-        trilho.visivel = rail.clientWidth / total;
-      }
-
-      var progressTick = false;
-      var ultimoIndice = '';
-      function updateProgress() {
-        progressTick = false;
-        if (!bar) return;
-        var ratio = trilho.max > 0 ? rail.scrollLeft / trilho.max : 0;
-        var scale = trilho.visivel + (1 - trilho.visivel) * ratio;
-        bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0.04, scale)) + ')';
-        if (current && items.length) {
-          var indice = ('0' + (Math.round(ratio * (items.length - 1)) + 1)).slice(-2);
-          if (indice !== ultimoIndice) {
-            ultimoIndice = indice;
-            current.textContent = indice;
-          }
-        }
-      }
-
-      function remedirTrilho() {
-        medirTrilho();
-        updateProgress();
-      }
-
-      rail.addEventListener('scroll', function () {
-        if (!progressTick) { progressTick = true; raf(updateProgress); }
-      }, { passive: true });
-      window.addEventListener('resize', remedirTrilho);
-      window.addEventListener('load', remedirTrilho);
-      document.addEventListener('shopify:section:load', remedirTrilho);
-      remedirTrilho();
-
-    }
-
-    if (typeof window.CODReady === 'function') {
-      window.CODReady(init);
-    } else if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
-  })();
-</script>
 
 {% schema %}
 {
@@ -406,24 +195,11 @@
   "tag": "section",
   "class": "section-collection-list",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Subtítulo / Eyebrow", "default": "NARRATIVA" },
-    { "type": "textarea", "id": "heading", "default": "ESCOLHA\nSEU LADO", "label": "Título Principal" },
-    { "type": "text", "id": "text", "label": "Texto Descritivo" },
-    { "type": "text", "id": "button_label", "label": "Texto do Botão", "default": "Ver Coleções" },
-    { "type": "url", "id": "button_link", "label": "Link do Botão" },
-    {
-      "type": "range",
-      "id": "panel_height",
-      "min": 440,
-      "max": 760,
-      "step": 20,
-      "unit": "px",
-      "default": 600,
-      "label": "Altura dos Painéis (Desktop)"
-    },
-    { "type": "text", "id": "card_cta", "default": "Explorar", "label": "Texto da Tag dos Cards" },
-    { "type": "checkbox", "id": "show_count", "default": true, "label": "Exibir Contagem de Itens" },
-    { "type": "text", "id": "count_label", "default": "peças", "label": "Rótulo de Contagem" }
+    { "type": "text", "id": "heading", "default": "Compre por categoria", "label": "Título" },
+    { "type": "text", "id": "text", "label": "Texto de apoio" },
+    { "type": "text", "id": "button_label", "label": "Link \"ver todas\"", "default": "Ver todas" },
+    { "type": "url", "id": "button_link", "label": "URL do link" },
+    { "type": "text", "id": "card_cta", "default": "Ver produtos", "label": "Texto ao lado do nome" }
   ],
   "blocks": [
     {
@@ -440,7 +216,7 @@
   "max_blocks": 6,
   "presets": [
     {
-      "name": "Lista de Coleções (Escolha seu lado)",
+      "name": "Compre por categoria",
       "blocks": [
         { "type": "featured_collection" },
         { "type": "featured_collection" },

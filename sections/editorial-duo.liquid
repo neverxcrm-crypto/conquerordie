@@ -1,0 +1,200 @@
+{%- comment -%}
+  ============================================================
+  EDITORIAL DUO — dois banners lado a lado
+  ============================================================
+  Duas fotos grandes, cada uma levando a uma categoria ou campanha
+  ("Camisetas" / "Moletons", "Masculino" / "Feminino", "Drop novo" /
+  "Mais vendidos"). Nas lojas de moda grandes é o bloco que mais
+  divide o tráfego da home entre categorias: a pessoa escolhe pelo
+  visual, sem ler.
+
+  Texto no canto inferior esquerdo, sobre um degradê curto só onde
+  ele está — a foto fica limpa no resto.
+  Celular: um embaixo do outro.
+{%- endcomment -%}
+
+{%- assign tiles = section.blocks | where: 'type', 'tile' -%}
+{%- if tiles.size > 0 -%}
+<div class="duo page-width duo--{{ section.settings.ratio }}{% if section.settings.full_width %} duo--full{% endif %}">
+  <ul class="duo__list duo__list--{{ tiles.size | at_most: 3 }}" role="list">
+    {%- for block in tiles -%}
+      <li class="duo__item" {{ block.shopify_attributes }}>
+        <a
+          href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+          class="duo__card"
+          {% if block.settings.title != blank %}aria-label="{{ block.settings.title | escape }}{% if block.settings.link_label != blank %} — {{ block.settings.link_label | escape }}{% endif %}"{% endif %}
+        >
+          <span class="duo__media">
+            {%- if block.settings.image != blank -%}
+              {%- assign img_alt = block.settings.image.alt | default: block.settings.title -%}
+              {{
+                block.settings.image
+                | image_url: width: 1800
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '600, 900, 1200, 1500, 1800',
+                  sizes: '(min-width: 750px) 50vw, 100vw',
+                  class: 'duo__image',
+                  alt: img_alt
+              }}
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'duo__image placeholder-svg' }}
+            {%- endif -%}
+          </span>
+          {%- if block.settings.title != blank or block.settings.link_label != blank -%}
+            <span class="duo__text">
+              {%- if block.settings.kicker != blank -%}
+                <span class="duo__kicker">{{ block.settings.kicker | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <span class="duo__title">{{ block.settings.title | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <span class="duo__link">{{ block.settings.link_label | escape }}</span>
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+{%- endif -%}
+
+<style>
+  .duo {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+  }
+  .duo--full { max-width: none; padding-inline: 0; }
+  .duo__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 1vw, 16px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .duo--full .duo__list { gap: 4px; }
+  .duo__list--1 { grid-template-columns: minmax(0, 1fr); }
+  .duo__list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .duo__card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    background-color: var(--color-surface);
+  }
+  .duo__media { display: block; aspect-ratio: 4 / 5; }
+  .duo--square .duo__media { aspect-ratio: 1 / 1; }
+  .duo--landscape .duo__media { aspect-ratio: 4 / 3; }
+  .duo__list--1 .duo__media { aspect-ratio: 16 / 7; }
+  .duo__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease-out);
+  }
+  .duo__card:hover .duo__image { transform: scale(1.03); }
+  .duo__card::after {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+  }
+  .duo__text {
+    position: absolute;
+    left: clamp(20px, 2.6vw, 40px);
+    right: clamp(20px, 2.6vw, 40px);
+    bottom: clamp(20px, 2.6vw, 40px);
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+  }
+  .duo__kicker {
+    font-family: var(--font-ui-family);
+    font-size: var(--f0);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .duo__title {
+    font-family: var(--font-ui-family);
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .duo__link {
+    margin-top: 4px;
+    font-family: var(--font-ui-family);
+    font-size: var(--f2);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+    text-underline-offset: 6px;
+    transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+  .duo__card:hover .duo__link { text-decoration-color: #fff; }
+  .duo__card:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .duo__card:hover .duo__image { transform: none; }
+  }
+  @media screen and (max-width: 749px) {
+    .duo__list,
+    .duo__list--3 { grid-template-columns: minmax(0, 1fr); }
+    .duo__list--1 .duo__media { aspect-ratio: 4 / 5; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Banners em dupla",
+  "tag": "section",
+  "class": "section section-duo",
+  "settings": [
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Formato das fotos",
+      "options": [
+        { "value": "portrait", "label": "Retrato (4:5)" },
+        { "value": "square", "label": "Quadrado" },
+        { "value": "landscape", "label": "Paisagem (4:3)" }
+      ],
+      "default": "portrait"
+    },
+    { "type": "checkbox", "id": "full_width", "label": "Ocupar a largura toda da tela", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Banner",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagem" },
+        { "type": "text", "id": "kicker", "label": "Rótulo (opcional)", "info": "Ex.: Novo drop" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Camisetas" },
+        { "type": "text", "id": "link_label", "label": "Texto do link", "default": "Comprar agora" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Banners em dupla",
+      "blocks": [
+        { "type": "tile", "settings": { "title": "Camisetas" } },
+        { "type": "tile", "settings": { "title": "Moletons" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

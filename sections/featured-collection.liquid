@@ -25,46 +25,67 @@
   show_view_all só aparece se total_products > limit exibido.
 {%- endcomment -%}
 {%- liquid
-  assign collection = section.settings.collection
+  assign abas = section.blocks | where: 'type', 'aba'
   assign limit = section.settings.products_to_show | plus: 0
-  assign total_products = collection.all_products_count | plus: 0
+  assign principal = section.settings.collection
+  if abas.size > 0
+    assign principal = abas.first.settings.collection
+  endif
 -%}
-<div class="featured-collection page-width" data-section-id="{{ section.id }}" style="--grid-columns: {{ section.settings.columns_desktop }};">
-  <div class="featured-collection__header" data-reveal>
-    <div class="featured-collection__titles">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="eyebrow featured-collection__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {%- endif -%}
+<div class="featured-collection page-width" data-section-id="{{ section.id }}" style="--grid-columns: {{ section.settings.columns_desktop }};" data-vitrine>
+  <div class="section-head">
+    <div class="section-head__titles">
       {%- if section.settings.heading != blank -%}
-        <h2 class="featured-collection__heading">{{ section.settings.heading | escape }}</h2>
+        <h2 class="section-head__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section-head__sub">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
     </div>
-    {%- if section.settings.show_view_all and total_products > limit -%}
-      <a href="{{ collection.url }}" class="arrow-link featured-collection__view-all"
-         aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: collection.title }}">
+    {%- if section.settings.show_view_all and principal != blank -%}
+      <a href="{{ principal.url }}" class="section-head__link" data-vitrine-link
+         aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: principal.title }}">
         {{ 'sections.featured_collection.view_all' | t }}
-        {% render 'icon', name: 'arrow-right' %}
       </a>
     {%- endif -%}
   </div>
 
-  {%- if collection.products.size > 0 -%}
-    <ul class="product-grid" role="list">
-      {%- for product in collection.products limit: limit -%}
-        <li data-reveal>{% render 'card-product', card_product: product, columns: section.settings.columns_desktop %}</li>
+  {%- comment -%}
+    Abas (opcional): "Novidades", "Mais vendidos"... cada uma é uma
+    coleção. Todas vêm renderizadas do servidor e o JS só alterna
+    qual aparece — trocar de aba é instantâneo e sem requisição.
+  {%- endcomment -%}
+  {%- if abas.size > 1 -%}
+    <div class="vitrine__abas" role="tablist" aria-label="{{ section.settings.heading | escape }}">
+      {%- for block in abas -%}
+        <button
+          type="button"
+          class="vitrine__aba"
+          role="tab"
+          id="Aba-{{ block.id }}"
+          aria-controls="Painel-{{ block.id }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          data-url="{{ block.settings.collection.url }}"
+          {{ block.shopify_attributes }}
+        >{{ block.settings.label | default: block.settings.collection.title | escape }}</button>
       {%- endfor -%}
-    </ul>
+    </div>
+  {%- endif -%}
+
+  {%- if abas.size > 0 -%}
+    {%- for block in abas -%}
+      {%- assign colecao_aba = block.settings.collection -%}
+      <div
+        class="vitrine__painel"
+        id="Painel-{{ block.id }}"
+        {% if abas.size > 1 %}role="tabpanel" aria-labelledby="Aba-{{ block.id }}"{% endif %}
+        {% unless forloop.first %}hidden{% endunless %}
+      >
+        {% render 'vitrine-grid', colecao: colecao_aba, limit: limit, columns: section.settings.columns_desktop %}
+      </div>
+    {%- endfor -%}
   {%- else -%}
-    <ul class="product-grid" role="list">
-      {%- for i in (1..limit) -%}
-        <li>
-          <div class="card-product">
-            <div class="card-product__media">{{ 'product-1' | placeholder_svg_tag: 'card-product__image placeholder-svg' }}</div>
-            <div class="card-product__info"><h3 class="card-product__title">{{ 'onboarding.product_title' | t }}</h3></div>
-          </div>
-        </li>
-      {%- endfor -%}
-    </ul>
+    {% render 'vitrine-grid', colecao: principal, limit: limit, columns: section.settings.columns_desktop %}
   {%- endif -%}
 </div>
 
@@ -74,49 +95,126 @@
     padding-bottom: var(--space-section);
     background-color: var(--color-background);
   }
-  .featured-collection__header {
-    position: relative;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--color-border);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-md);
-    margin-bottom: var(--space-block);
-    flex-wrap: wrap;
-  }
-  .featured-collection__eyebrow { margin-bottom: 12px; }
-  .featured-collection__heading {
-    max-width: 22ch;
-    font-size: clamp(var(--f5), 4vw, var(--f7));
-    line-height: 0.98;
-    margin: 0;
-  }
-  .featured-collection__view-all { padding-bottom: 6px; }
   .product-grid { --grid-columns: 4; }
 
-  @media screen and (max-width: 1000px) {
-    .featured-collection__header {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: var(--space-sm);
-      padding-bottom: 14px;
+  .vitrine__abas {
+    display: flex;
+    gap: 4px 24px;
+    flex-wrap: wrap;
+    margin: calc(clamp(20px, 2.4vw, 32px) * -0.4) 0 clamp(20px, 2.4vw, 28px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .vitrine__aba {
+    position: relative;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    font-family: var(--font-ui-family);
+    font-size: var(--f2);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .vitrine__aba::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--color-text-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-normal) var(--ease-out);
+  }
+  .vitrine__aba:hover { color: var(--color-text-primary); }
+  .vitrine__aba[aria-selected='true'] { color: var(--color-text-primary); }
+  .vitrine__aba[aria-selected='true']::after { transform: scaleX(1); }
+  .vitrine__painel[hidden] { display: none; }
+
+  /* Celular: trilho horizontal com o próximo produto aparecendo na
+     borda. Oito produtos em grade de duas colunas eram quatro telas
+     de rolagem antes da próxima seção. */
+  @media screen and (max-width: 749px) {
+    .featured-collection .product-grid {
+      display: grid;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 44%;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--page-gutter);
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      margin-inline: calc(var(--page-gutter) * -1);
+      padding-inline: var(--page-gutter);
     }
+    .featured-collection .product-grid::-webkit-scrollbar { display: none; }
+    .featured-collection .product-grid > li { scroll-snap-align: start; }
+    .vitrine__abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .vitrine__abas::-webkit-scrollbar { display: none; }
+    .vitrine__aba { flex: none; }
   }
 </style>
+
+<script>
+  (function () {
+    var raiz = document.querySelector('[data-section-id="{{ section.id }}"][data-vitrine]');
+    if (!raiz) return;
+    var abas = [].slice.call(raiz.querySelectorAll('.vitrine__aba'));
+    if (abas.length < 2) return;
+    var link = raiz.querySelector('[data-vitrine-link]');
+    function ativar(aba, foco) {
+      abas.forEach(function (a) {
+        var ativa = a === aba;
+        a.setAttribute('aria-selected', ativa ? 'true' : 'false');
+        a.tabIndex = ativa ? 0 : -1;
+        var painel = document.getElementById(a.getAttribute('aria-controls'));
+        if (painel) painel.hidden = !ativa;
+      });
+      if (link && aba.dataset.url) link.href = aba.dataset.url;
+      if (foco) aba.focus();
+    }
+    abas.forEach(function (aba, i) {
+      aba.tabIndex = i === 0 ? 0 : -1;
+      aba.addEventListener('click', function () { ativar(aba); });
+      aba.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        ativar(abas[(i + d + abas.length) % abas.length], true);
+      });
+    });
+  })();
+</script>
 
 {% schema %}
 {
   "name": "t:sections.featured_collection.name",
   "tag": "section",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "t:sections.featured_collection.settings.eyebrow.label" },
-    { "type": "text", "id": "heading", "default": "Coleção em destaque", "label": "t:sections.featured_collection.settings.heading.label" },
-    { "type": "collection", "id": "collection", "label": "t:sections.featured_collection.settings.collection.label" },
+    { "type": "text", "id": "heading", "default": "Novidades", "label": "t:sections.featured_collection.settings.heading.label" },
+    { "type": "text", "id": "eyebrow", "label": "Texto de apoio", "info": "Uma linha abaixo do título (opcional)." },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured_collection.settings.collection.label", "info": "Usada quando a seção não tem abas." },
     { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "default": 4, "label": "t:sections.featured_collection.settings.products_to_show.label" },
     { "type": "range", "id": "columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4, "label": "t:sections.featured_collection.settings.columns_desktop.label" },
     { "type": "checkbox", "id": "show_view_all", "default": true, "label": "t:sections.featured_collection.settings.show_view_all.label" }
   ],
+  "blocks": [
+    {
+      "type": "aba",
+      "name": "Aba",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nome da aba", "info": "Vazio: usa o nome da coleção." },
+        { "type": "collection", "id": "collection", "label": "Coleção" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
   "presets": [{ "name": "t:sections.featured_collection.name" }]
 }
 {% endschema %}
