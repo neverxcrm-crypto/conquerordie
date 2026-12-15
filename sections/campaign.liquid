@@ -95,7 +95,7 @@
 
       {%- if section.settings.button_label != blank -%}
         <div class="campaign__cta-wrapper animate-el" style="--item-index: 4;">
-          <a href="{{ section.settings.button_link | default: '#' }}" class="button button--primary-outline campaign__cta">
+          <a href="{{ section.settings.button_link | default: '#' }}" class="button campaign__cta">
             {{ section.settings.button_label | escape }}
             {% render 'icon', name: 'arrow-right' %}
           </a>
@@ -502,6 +502,26 @@
     .animate-el { opacity: 1; transform: none; animation: none; }
     .campaign:hover .campaign__image { transform: none; }
   }
+
+  /* ==========================================================
+     ACABAMENTO — mesma gramática do banner principal
+     ========================================================== */
+  .campaign__heading {
+    font-family: var(--font-display-family);
+    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-display, -0.01em);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  }
+  .campaign__eyebrow { font-family: var(--font-ui-family); font-size: var(--f0); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-label); }
+  .campaign__text { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
+  .campaign__cta {
+    color: #0a0a0a;
+    background-color: #fff;
+    border-color: #fff;
+    border-radius: 2px;
+  }
+  .campaign__cta:hover { color: #0a0a0a; background-color: rgba(255, 255, 255, 0.86); border-color: transparent; }
 </style>
 
 <script>

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Grade de produtos da vitrine (featured-collection).
+  Parâmetros: colecao, limit, columns
+  Sem coleção ou sem produtos, mostra cartões de exemplo para o
+  editor de temas não exibir um buraco.
+{%- endcomment -%}
+<ul class="product-grid" role="list">
+  {%- if colecao.products.size > 0 -%}
+    {%- for product in colecao.products limit: limit -%}
+      <li>{% render 'card-product', card_product: product, columns: columns %}</li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- for i in (1..limit) -%}
+      <li>
+        <div class="card-product">
+          <div class="card-product__media">{{ 'product-1' | placeholder_svg_tag: 'card-product__image placeholder-svg' }}</div>
+          <div class="card-product__info"><h3 class="card-product__title">{{ 'onboarding.product_title' | t }}</h3></div>
+        </div>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+</ul>

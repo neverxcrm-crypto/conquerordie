@@ -42,7 +42,9 @@
             "subheading": "Conheça os modelos disponíveis.",
             "text": "",
             "button_label": "Comprar agora",
-            "button_link": "shopify://collections/all"
+            "button_link": "shopify://collections/all",
+            "button_2_label": "Ver novidades",
+            "button_2_link": "shopify://collections/all"
           }
         },
         "slide_1": {
@@ -58,7 +60,9 @@
             "subheading": "Peças da marca para o dia a dia.",
             "text": "",
             "button_label": "Ver produtos",
-            "button_link": "shopify://collections/all"
+            "button_link": "shopify://collections/all",
+            "button_2_label": "Ver novidades",
+            "button_2_link": "shopify://collections/all"
           }
         }
       },
@@ -68,7 +72,7 @@
       ],
       "settings": {
         "height": "tall",
-        "content_position": "centro",
+        "content_position": "rodape",
         "autoplay": false,
         "autoplay_speed": 6,
         "show_arrows": true,
@@ -136,13 +140,41 @@
     "latest_drop": {
       "type": "featured-collection",
       "settings": {
-        "eyebrow": "CONQUER OR DIE",
-        "heading": "Produtos em destaque",
+        "eyebrow": "",
+        "heading": "Compre a coleção",
         "collection": "itens",
-        "products_to_show": 4,
+        "products_to_show": 8,
         "columns_desktop": 4,
         "show_view_all": true
-      }
+      },
+      "blocks": {
+        "aba_1": {
+          "type": "aba",
+          "settings": {
+            "label": "Em destaque",
+            "collection": "itens"
+          }
+        },
+        "aba_2": {
+          "type": "aba",
+          "settings": {
+            "label": "",
+            "collection": "hydrogen"
+          }
+        },
+        "aba_3": {
+          "type": "aba",
+          "settings": {
+            "label": "",
+            "collection": "automated-collection"
+          }
+        }
+      },
+      "block_order": [
+        "aba_1",
+        "aba_2",
+        "aba_3"
+      ]
     },
     "manifesto": {
       "type": "manifesto",
@@ -233,15 +265,11 @@
         "collection_4"
       ],
       "settings": {
-        "eyebrow": "COLEÇÃO",
-        "heading": "Explore as coleções",
-        "text": "Encontre as peças da Conquer or Die.",
-        "button_label": "Ver todas as coleções",
+        "heading": "Compre por categoria",
+        "text": "",
+        "button_label": "Ver todas",
         "button_link": "",
-        "panel_height": 520,
-        "card_cta": "Ver coleção",
-        "show_count": false,
-        "count_label": "peças"
+        "card_cta": "Ver produtos"
       }
     },
     "instagram": {
@@ -278,7 +306,7 @@
         "post_nwgCU7"
       ],
       "settings": {
-        "eyebrow": "Comunidade",
+        "eyebrow": "",
         "heading": "No Instagram",
         "arroba": "conquerordie_clothing",
         "perfil_url": "https://www.instagram.com/conquerordie_clothing/",
@@ -315,16 +343,101 @@
         "countdown_date": "",
         "countdown_time": "00:00"
       }
+    },
+    "duo": {
+      "type": "editorial-duo",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/SaveClip.App_810051836_17968657989152191_228375354436273095_n.jpg",
+            "kicker": "",
+            "title": "Oversized",
+            "link_label": "Comprar agora",
+            "link": "shopify://collections/hydrogen"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/SaveClip.App_809258737_17968657998152191_6658366200642838448_n_1.jpg",
+            "kicker": "",
+            "title": "Novidades",
+            "link_label": "Ver tudo",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2"
+      ],
+      "settings": {
+        "ratio": "portrait",
+        "full_width": false
+      }
+    },
+    "servicos": {
+      "type": "service-bar",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "shipping",
+            "title": "Frete grátis acima de R$585",
+            "text": "Enviamos para todo o Brasil",
+            "link": ""
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "cart",
+            "title": "Em até 10x sem juros",
+            "text": "Parcele sua compra",
+            "link": ""
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "quality",
+            "title": "Troca em até 30 dias",
+            "text": "",
+            "link": ""
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "secure",
+            "title": "Compra 100% segura",
+            "text": "Seus dados protegidos",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "scheme": "light"
+      }
     }
   },
   "order": [
     "1790278868cdb4df57",
     "hero",
     "marquee_below_hero_M8HkFV",
-    "latest_drop",
-    "manifesto",
     "collections",
+    "latest_drop",
+    "duo",
+    "manifesto",
+    "campaign",
     "instagram",
-    "campaign"
+    "servicos"
   ]
 }
